@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    COM3D25.DevBridge の純関数（System のみ依存）を xUnit でテストする。
+    CRC3D3.DevBridge の純関数（System のみ依存）を xUnit でテストする。
     本体 dll は参照せず Compile link でソース直リンクする（本体は netstandard2.1 + ゲーム DLL 依存のため）。
   -->
   <PropertyGroup>

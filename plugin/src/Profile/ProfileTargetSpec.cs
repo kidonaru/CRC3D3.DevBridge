@@ -1,6 +1,6 @@
 using System;
 
-namespace COM3D25.DevBridge.Profile
+namespace CRC3D3.DevBridge.Profile
 {
     /// <summary>
     /// プロファイル対象の指定 "Full.Type.Name:MethodName" のパース結果（純粋ロジック・Unity 非依存）。

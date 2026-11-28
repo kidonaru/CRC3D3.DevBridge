@@ -1,12 +1,12 @@
 {
-  "name": "com3d25-devbridge",
-  "description": "COM3D2.5 のプラグイン開発向けツール",
+  "name": "crc3d3-devbridge",
+  "description": "CRC 3D 3 のプラグイン開発向けツール",
   "owner": { "name": "kidonaru" },
   "plugins": [
     {
-      "name": "com3d25-devbridge",
+      "name": "crc3d3-devbridge",
       "source": "./agent-plugin",
-      "description": "稼働中の COM3D2.5 へ C# REPL を通す dev 専用 MCP サーバーと、実機検証・MOD 反映のスキル"
+      "description": "稼働中の CRC 3D 3 へ C# REPL を通す dev 専用 MCP サーバーと、実機検証のスキル"
     }
   ]
 }

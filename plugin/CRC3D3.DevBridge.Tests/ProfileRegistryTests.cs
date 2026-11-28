@@ -1,4 +1,4 @@
-using COM3D25.DevBridge.Profile;
+using CRC3D3.DevBridge.Profile;
 using Xunit;
 
 public class ProfileRegistryTests

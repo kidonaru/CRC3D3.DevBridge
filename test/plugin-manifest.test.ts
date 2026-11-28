@@ -21,20 +21,20 @@ describe("プラグインマニフェスト", () => {
     expect(SERVER_VERSION).toBe(pkg.version);
   });
 
-  it("プラグイン名と MCP サーバー名は com3d25-devbridge", () => {
-    expect(claudePlugin.name).toBe("com3d25-devbridge");
-    expect(codexPlugin.name).toBe("com3d25-devbridge");
-    expect(Object.keys(claudePlugin.mcpServers)).toEqual(["com3d25-devbridge"]);
+  it("プラグイン名と MCP サーバー名は crc3d3-devbridge", () => {
+    expect(claudePlugin.name).toBe("crc3d3-devbridge");
+    expect(codexPlugin.name).toBe("crc3d3-devbridge");
+    expect(Object.keys(claudePlugin.mcpServers)).toEqual(["crc3d3-devbridge"]);
     const codexMcp = readJson(join("agent-plugin", codexPlugin.mcpServers));
-    expect(Object.keys(codexMcp.mcpServers)).toEqual(["com3d25-devbridge"]);
+    expect(Object.keys(codexMcp.mcpServers)).toEqual(["crc3d3-devbridge"]);
   });
 
   it("両マーケットプレイスが agent-plugin を指す", () => {
     expect(claudeMarket.plugins).toEqual([
-      expect.objectContaining({ name: "com3d25-devbridge", source: "./agent-plugin" }),
+      expect.objectContaining({ name: "crc3d3-devbridge", source: "./agent-plugin" }),
     ]);
     expect(codexMarket.plugins).toEqual([
-      expect.objectContaining({ name: "com3d25-devbridge", source: { source: "local", path: "./agent-plugin" } }),
+      expect.objectContaining({ name: "crc3d3-devbridge", source: { source: "local", path: "./agent-plugin" } }),
     ]);
   });
 

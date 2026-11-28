@@ -1068,52 +1068,52 @@ var require_util = __commonJS({
       return hash;
     }
     exports.toHash = toHash;
-    function alwaysValidSchema(it, schema2) {
-      if (typeof schema2 == "boolean")
-        return schema2;
-      if (Object.keys(schema2).length === 0)
+    function alwaysValidSchema(it, schema) {
+      if (typeof schema == "boolean")
+        return schema;
+      if (Object.keys(schema).length === 0)
         return true;
-      checkUnknownRules(it, schema2);
-      return !schemaHasRules(schema2, it.self.RULES.all);
+      checkUnknownRules(it, schema);
+      return !schemaHasRules(schema, it.self.RULES.all);
     }
     exports.alwaysValidSchema = alwaysValidSchema;
-    function checkUnknownRules(it, schema2 = it.schema) {
+    function checkUnknownRules(it, schema = it.schema) {
       const { opts, self } = it;
       if (!opts.strictSchema)
         return;
-      if (typeof schema2 === "boolean")
+      if (typeof schema === "boolean")
         return;
       const rules = self.RULES.keywords;
-      for (const key in schema2) {
+      for (const key in schema) {
         if (!rules[key])
           checkStrictMode(it, `unknown keyword: "${key}"`);
       }
     }
     exports.checkUnknownRules = checkUnknownRules;
-    function schemaHasRules(schema2, rules) {
-      if (typeof schema2 == "boolean")
-        return !schema2;
-      for (const key in schema2)
+    function schemaHasRules(schema, rules) {
+      if (typeof schema == "boolean")
+        return !schema;
+      for (const key in schema)
         if (rules[key])
           return true;
       return false;
     }
     exports.schemaHasRules = schemaHasRules;
-    function schemaHasRulesButRef(schema2, RULES) {
-      if (typeof schema2 == "boolean")
-        return !schema2;
-      for (const key in schema2)
+    function schemaHasRulesButRef(schema, RULES) {
+      if (typeof schema == "boolean")
+        return !schema;
+      for (const key in schema)
         if (key !== "$ref" && RULES.all[key])
           return true;
       return false;
     }
     exports.schemaHasRulesButRef = schemaHasRulesButRef;
-    function schemaRefOrVal({ topSchemaRef, schemaPath }, schema2, keyword, $data) {
+    function schemaRefOrVal({ topSchemaRef, schemaPath }, schema, keyword, $data) {
       if (!$data) {
-        if (typeof schema2 == "number" || typeof schema2 == "boolean")
-          return schema2;
-        if (typeof schema2 == "string")
-          return (0, codegen_1._)`${schema2}`;
+        if (typeof schema == "number" || typeof schema == "boolean")
+          return schema;
+        if (typeof schema == "string")
+          return (0, codegen_1._)`${schema}`;
       }
       return (0, codegen_1._)`${topSchemaRef}${schemaPath}${(0, codegen_1.getProperty)(keyword)}`;
     }
@@ -1394,10 +1394,10 @@ var require_boolSchema = __commonJS({
       message: "boolean schema is false"
     };
     function topBoolOrEmptySchema(it) {
-      const { gen, schema: schema2, validateName } = it;
-      if (schema2 === false) {
+      const { gen, schema, validateName } = it;
+      if (schema === false) {
         falseSchemaError(it, false);
-      } else if (typeof schema2 == "object" && schema2.$async === true) {
+      } else if (typeof schema == "object" && schema.$async === true) {
         gen.return(names_1.default.data);
       } else {
         gen.assign((0, codegen_1._)`${validateName}.errors`, null);
@@ -1406,8 +1406,8 @@ var require_boolSchema = __commonJS({
     }
     exports.topBoolOrEmptySchema = topBoolOrEmptySchema;
     function boolOrEmptySchema(it, valid) {
-      const { gen, schema: schema2 } = it;
-      if (schema2 === false) {
+      const { gen, schema } = it;
+      if (schema === false) {
         gen.var(valid, false);
         falseSchemaError(it);
       } else {
@@ -1469,18 +1469,18 @@ var require_applicability = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = void 0;
-    function schemaHasRulesForType({ schema: schema2, self }, type) {
+    function schemaHasRulesForType({ schema, self }, type) {
       const group = self.RULES.types[type];
-      return group && group !== true && shouldUseGroup(schema2, group);
+      return group && group !== true && shouldUseGroup(schema, group);
     }
     exports.schemaHasRulesForType = schemaHasRulesForType;
-    function shouldUseGroup(schema2, group) {
-      return group.rules.some((rule) => shouldUseRule(schema2, rule));
+    function shouldUseGroup(schema, group) {
+      return group.rules.some((rule) => shouldUseRule(schema, rule));
     }
     exports.shouldUseGroup = shouldUseGroup;
-    function shouldUseRule(schema2, rule) {
+    function shouldUseRule(schema, rule) {
       var _a;
-      return schema2[rule.keyword] !== void 0 || ((_a = rule.definition.implements) === null || _a === void 0 ? void 0 : _a.some((kwd) => schema2[kwd] !== void 0));
+      return schema[rule.keyword] !== void 0 || ((_a = rule.definition.implements) === null || _a === void 0 ? void 0 : _a.some((kwd) => schema[kwd] !== void 0));
     }
     exports.shouldUseRule = shouldUseRule;
   }
@@ -1502,17 +1502,17 @@ var require_dataType = __commonJS({
       DataType2[DataType2["Correct"] = 0] = "Correct";
       DataType2[DataType2["Wrong"] = 1] = "Wrong";
     })(DataType || (exports.DataType = DataType = {}));
-    function getSchemaTypes(schema2) {
-      const types = getJSONTypes(schema2.type);
+    function getSchemaTypes(schema) {
+      const types = getJSONTypes(schema.type);
       const hasNull = types.includes("null");
       if (hasNull) {
-        if (schema2.nullable === false)
+        if (schema.nullable === false)
           throw new Error("type: null contradicts nullable: false");
       } else {
-        if (!types.length && schema2.nullable !== void 0) {
+        if (!types.length && schema.nullable !== void 0) {
           throw new Error('"nullable" cannot be used without "type"');
         }
-        if (schema2.nullable === true)
+        if (schema.nullable === true)
           types.push("null");
       }
       return types;
@@ -1644,8 +1644,8 @@ var require_dataType = __commonJS({
     }
     exports.checkDataTypes = checkDataTypes;
     var typeError = {
-      message: ({ schema: schema2 }) => `must be ${schema2}`,
-      params: ({ schema: schema2, schemaValue }) => typeof schema2 == "string" ? (0, codegen_1._)`{type: ${schema2}}` : (0, codegen_1._)`{type: ${schemaValue}}`
+      message: ({ schema }) => `must be ${schema}`,
+      params: ({ schema, schemaValue }) => typeof schema == "string" ? (0, codegen_1._)`{type: ${schema}}` : (0, codegen_1._)`{type: ${schemaValue}}`
     };
     function reportTypeError(it) {
       const cxt = getTypeErrorContext(it);
@@ -1653,16 +1653,16 @@ var require_dataType = __commonJS({
     }
     exports.reportTypeError = reportTypeError;
     function getTypeErrorContext(it) {
-      const { gen, data, schema: schema2 } = it;
-      const schemaCode = (0, util_1.schemaRefOrVal)(it, schema2, "type");
+      const { gen, data, schema } = it;
+      const schemaCode = (0, util_1.schemaRefOrVal)(it, schema, "type");
       return {
         gen,
         keyword: "type",
         data,
-        schema: schema2.type,
+        schema: schema.type,
         schemaCode,
         schemaValue: schemaCode,
-        parentSchema: schema2,
+        parentSchema: schema,
         params: {},
         it
       };
@@ -1815,15 +1815,15 @@ var require_code2 = __commonJS({
     }
     exports.validateArray = validateArray;
     function validateUnion(cxt) {
-      const { gen, schema: schema2, keyword, it } = cxt;
-      if (!Array.isArray(schema2))
+      const { gen, schema, keyword, it } = cxt;
+      if (!Array.isArray(schema))
         throw new Error("ajv implementation error");
-      const alwaysValid = schema2.some((sch) => (0, util_1.alwaysValidSchema)(it, sch));
+      const alwaysValid = schema.some((sch) => (0, util_1.alwaysValidSchema)(it, sch));
       if (alwaysValid && !it.opts.unevaluated)
         return;
       const valid = gen.let("valid", false);
       const schValid = gen.name("_valid");
-      gen.block(() => schema2.forEach((_sch, i) => {
+      gen.block(() => schema.forEach((_sch, i) => {
         const schCxt = cxt.subschema({
           keyword,
           schemaProp: i,
@@ -1851,8 +1851,8 @@ var require_keyword = __commonJS({
     var code_1 = require_code2();
     var errors_1 = require_errors();
     function macroKeywordCode(cxt, def) {
-      const { gen, keyword, schema: schema2, parentSchema, it } = cxt;
-      const macroSchema = def.macro.call(it.self, schema2, parentSchema, it);
+      const { gen, keyword, schema, parentSchema, it } = cxt;
+      const macroSchema = def.macro.call(it.self, schema, parentSchema, it);
       const schemaRef = useKeyword(gen, keyword, macroSchema);
       if (it.opts.validateSchema !== false)
         it.self.validateSchema(macroSchema, true);
@@ -1869,9 +1869,9 @@ var require_keyword = __commonJS({
     exports.macroKeywordCode = macroKeywordCode;
     function funcKeywordCode(cxt, def) {
       var _a;
-      const { gen, keyword, schema: schema2, parentSchema, $data, it } = cxt;
+      const { gen, keyword, schema, parentSchema, $data, it } = cxt;
       checkAsyncKeyword(it, def);
-      const validate = !$data && def.compile ? def.compile.call(it.self, schema2, parentSchema, it) : def.validate;
+      const validate = !$data && def.compile ? def.compile.call(it.self, schema, parentSchema, it) : def.validate;
       const validateRef = useKeyword(gen, keyword, validate);
       const valid = gen.let("valid");
       cxt.block$data(valid, validateKeyword);
@@ -1931,20 +1931,20 @@ var require_keyword = __commonJS({
         throw new Error(`keyword "${keyword}" failed to compile`);
       return gen.scopeValue("keyword", typeof result == "function" ? { ref: result } : { ref: result, code: (0, codegen_1.stringify)(result) });
     }
-    function validSchemaType(schema2, schemaType, allowUndefined = false) {
-      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema2) : st === "object" ? schema2 && typeof schema2 == "object" && !Array.isArray(schema2) : typeof schema2 == st || allowUndefined && typeof schema2 == "undefined");
+    function validSchemaType(schema, schemaType, allowUndefined = false) {
+      return !schemaType.length || schemaType.some((st) => st === "array" ? Array.isArray(schema) : st === "object" ? schema && typeof schema == "object" && !Array.isArray(schema) : typeof schema == st || allowUndefined && typeof schema == "undefined");
     }
     exports.validSchemaType = validSchemaType;
-    function validateKeywordUsage({ schema: schema2, opts, self, errSchemaPath }, def, keyword) {
+    function validateKeywordUsage({ schema, opts, self, errSchemaPath }, def, keyword) {
       if (Array.isArray(def.keyword) ? !def.keyword.includes(keyword) : def.keyword !== keyword) {
         throw new Error("ajv implementation error");
       }
       const deps = def.dependencies;
-      if (deps === null || deps === void 0 ? void 0 : deps.some((kwd) => !Object.prototype.hasOwnProperty.call(schema2, kwd))) {
+      if (deps === null || deps === void 0 ? void 0 : deps.some((kwd) => !Object.prototype.hasOwnProperty.call(schema, kwd))) {
         throw new Error(`parent schema must have dependencies of ${keyword}: ${deps.join(",")}`);
       }
       if (def.validateSchema) {
-        const valid = def.validateSchema(schema2[keyword]);
+        const valid = def.validateSchema(schema[keyword]);
         if (!valid) {
           const msg = `keyword "${keyword}" value is invalid at path "${errSchemaPath}": ` + self.errorsText(def.validateSchema.errors);
           if (opts.validateSchema === "log")
@@ -1966,8 +1966,8 @@ var require_subschema = __commonJS({
     exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = void 0;
     var codegen_1 = require_codegen();
     var util_1 = require_util();
-    function getSubschema(it, { keyword, schemaProp, schema: schema2, schemaPath, errSchemaPath, topSchemaRef }) {
-      if (keyword !== void 0 && schema2 !== void 0) {
+    function getSubschema(it, { keyword, schemaProp, schema, schemaPath, errSchemaPath, topSchemaRef }) {
+      if (keyword !== void 0 && schema !== void 0) {
         throw new Error('both "keyword" and "schema" passed, only one allowed');
       }
       if (keyword !== void 0) {
@@ -1982,12 +1982,12 @@ var require_subschema = __commonJS({
           errSchemaPath: `${it.errSchemaPath}/${keyword}/${(0, util_1.escapeFragment)(schemaProp)}`
         };
       }
-      if (schema2 !== void 0) {
+      if (schema !== void 0) {
         if (schemaPath === void 0 || errSchemaPath === void 0 || topSchemaRef === void 0) {
           throw new Error('"schemaPath", "errSchemaPath" and "topSchemaRef" are required with "schema"');
         }
         return {
-          schema: schema2,
+          schema,
           schemaPath,
           topSchemaRef,
           errSchemaPath
@@ -2080,7 +2080,7 @@ var require_fast_deep_equal = __commonJS({
 var require_json_schema_traverse = __commonJS({
   "node_modules/json-schema-traverse/index.js"(exports, module) {
     "use strict";
-    var traverse = module.exports = function(schema2, opts, cb) {
+    var traverse = module.exports = function(schema, opts, cb) {
       if (typeof opts == "function") {
         cb = opts;
         opts = {};
@@ -2090,7 +2090,7 @@ var require_json_schema_traverse = __commonJS({
       };
       var post = cb.post || function() {
       };
-      _traverse(opts, pre, post, schema2, "", schema2);
+      _traverse(opts, pre, post, schema, "", schema);
     };
     traverse.keywords = {
       additionalItems: true,
@@ -2136,26 +2136,26 @@ var require_json_schema_traverse = __commonJS({
       maxProperties: true,
       minProperties: true
     };
-    function _traverse(opts, pre, post, schema2, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
-      if (schema2 && typeof schema2 == "object" && !Array.isArray(schema2)) {
-        pre(schema2, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
-        for (var key in schema2) {
-          var sch = schema2[key];
+    function _traverse(opts, pre, post, schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex) {
+      if (schema && typeof schema == "object" && !Array.isArray(schema)) {
+        pre(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
+        for (var key in schema) {
+          var sch = schema[key];
           if (Array.isArray(sch)) {
             if (key in traverse.arrayKeywords) {
               for (var i = 0; i < sch.length; i++)
-                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key + "/" + i, rootSchema, jsonPtr, key, schema2, i);
+                _traverse(opts, pre, post, sch[i], jsonPtr + "/" + key + "/" + i, rootSchema, jsonPtr, key, schema, i);
             }
           } else if (key in traverse.propsKeywords) {
             if (sch && typeof sch == "object") {
               for (var prop in sch)
-                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema2, prop);
+                _traverse(opts, pre, post, sch[prop], jsonPtr + "/" + key + "/" + escapeJsonPtr(prop), rootSchema, jsonPtr, key, schema, prop);
             }
           } else if (key in traverse.keywords || opts.allKeys && !(key in traverse.skipKeywords)) {
-            _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema2);
+            _traverse(opts, pre, post, sch, jsonPtr + "/" + key, rootSchema, jsonPtr, key, schema);
           }
         }
-        post(schema2, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
+        post(schema, jsonPtr, rootSchema, parentJsonPtr, parentKeyword, parentSchema, keyIndex);
       }
     }
     function escapeJsonPtr(str) {
@@ -2191,14 +2191,14 @@ var require_resolve = __commonJS({
       "enum",
       "const"
     ]);
-    function inlineRef(schema2, limit = true) {
-      if (typeof schema2 == "boolean")
+    function inlineRef(schema, limit = true) {
+      if (typeof schema == "boolean")
         return true;
       if (limit === true)
-        return !hasRef(schema2);
+        return !hasRef(schema);
       if (!limit)
         return false;
-      return countKeys(schema2) <= limit;
+      return countKeys(schema) <= limit;
     }
     exports.inlineRef = inlineRef;
     var REF_KEYWORDS = /* @__PURE__ */ new Set([
@@ -2208,11 +2208,11 @@ var require_resolve = __commonJS({
       "$dynamicRef",
       "$dynamicAnchor"
     ]);
-    function hasRef(schema2) {
-      for (const key in schema2) {
+    function hasRef(schema) {
+      for (const key in schema) {
         if (REF_KEYWORDS.has(key))
           return true;
-        const sch = schema2[key];
+        const sch = schema[key];
         if (Array.isArray(sch) && sch.some(hasRef))
           return true;
         if (typeof sch == "object" && hasRef(sch))
@@ -2220,16 +2220,16 @@ var require_resolve = __commonJS({
       }
       return false;
     }
-    function countKeys(schema2) {
+    function countKeys(schema) {
       let count = 0;
-      for (const key in schema2) {
+      for (const key in schema) {
         if (key === "$ref")
           return Infinity;
         count++;
         if (SIMPLE_INLINED.has(key))
           continue;
-        if (typeof schema2[key] == "object") {
-          (0, util_1.eachItem)(schema2[key], (sch) => count += countKeys(sch));
+        if (typeof schema[key] == "object") {
+          (0, util_1.eachItem)(schema[key], (sch) => count += countKeys(sch));
         }
         if (count === Infinity)
           return Infinity;
@@ -2259,16 +2259,16 @@ var require_resolve = __commonJS({
     }
     exports.resolveUrl = resolveUrl;
     var ANCHOR = /^[a-z_][-a-z0-9._]*$/i;
-    function getSchemaRefs(schema2, baseId) {
-      if (typeof schema2 == "boolean")
+    function getSchemaRefs(schema, baseId) {
+      if (typeof schema == "boolean")
         return {};
       const { schemaId, uriResolver } = this.opts;
-      const schId = normalizeId(schema2[schemaId] || baseId);
+      const schId = normalizeId(schema[schemaId] || baseId);
       const baseIds = { "": schId };
       const pathPrefix = getFullPath(uriResolver, schId, false);
       const localRefs = {};
       const schemaRefs = /* @__PURE__ */ new Set();
-      traverse(schema2, { allKeys: true }, (sch, jsonPtr, _, parentJsonPtr) => {
+      traverse(schema, { allKeys: true }, (sch, jsonPtr, _, parentJsonPtr) => {
         if (parentJsonPtr === void 0)
           return;
         const fullPath = pathPrefix + jsonPtr;
@@ -2349,15 +2349,15 @@ var require_validate = __commonJS({
       validateFunction(it, () => (0, boolSchema_1.topBoolOrEmptySchema)(it));
     }
     exports.validateFunctionCode = validateFunctionCode;
-    function validateFunction({ gen, validateName, schema: schema2, schemaEnv, opts }, body) {
+    function validateFunction({ gen, validateName, schema, schemaEnv, opts }, body) {
       if (opts.code.es5) {
         gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${names_1.default.valCxt}`, schemaEnv.$async, () => {
-          gen.code((0, codegen_1._)`"use strict"; ${funcSourceUrl(schema2, opts)}`);
+          gen.code((0, codegen_1._)`"use strict"; ${funcSourceUrl(schema, opts)}`);
           destructureValCxtES5(gen, opts);
           gen.code(body);
         });
       } else {
-        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${destructureValCxt(opts)}`, schemaEnv.$async, () => gen.code(funcSourceUrl(schema2, opts)).code(body));
+        gen.func(validateName, (0, codegen_1._)`${names_1.default.data}, ${destructureValCxt(opts)}`, schemaEnv.$async, () => gen.code(funcSourceUrl(schema, opts)).code(body));
       }
     }
     function destructureValCxt(opts) {
@@ -2381,9 +2381,9 @@ var require_validate = __commonJS({
       });
     }
     function topSchemaObjCode(it) {
-      const { schema: schema2, opts, gen } = it;
+      const { schema, opts, gen } = it;
       validateFunction(it, () => {
-        if (opts.$comment && schema2.$comment)
+        if (opts.$comment && schema.$comment)
           commentKeyword(it);
         checkNoDefault(it);
         gen.let(names_1.default.vErrors, null);
@@ -2401,8 +2401,8 @@ var require_validate = __commonJS({
       gen.if((0, codegen_1._)`${it.evaluated}.dynamicProps`, () => gen.assign((0, codegen_1._)`${it.evaluated}.props`, (0, codegen_1._)`undefined`));
       gen.if((0, codegen_1._)`${it.evaluated}.dynamicItems`, () => gen.assign((0, codegen_1._)`${it.evaluated}.items`, (0, codegen_1._)`undefined`));
     }
-    function funcSourceUrl(schema2, opts) {
-      const schId = typeof schema2 == "object" && schema2[opts.schemaId];
+    function funcSourceUrl(schema, opts) {
+      const schId = typeof schema == "object" && schema[opts.schemaId];
       return schId && (opts.code.source || opts.code.process) ? (0, codegen_1._)`/*# sourceURL=${schId} */` : codegen_1.nil;
     }
     function subschemaCode(it, valid) {
@@ -2415,10 +2415,10 @@ var require_validate = __commonJS({
       }
       (0, boolSchema_1.boolOrEmptySchema)(it, valid);
     }
-    function schemaCxtHasRules({ schema: schema2, self }) {
-      if (typeof schema2 == "boolean")
-        return !schema2;
-      for (const key in schema2)
+    function schemaCxtHasRules({ schema, self }) {
+      if (typeof schema == "boolean")
+        return !schema;
+      for (const key in schema)
         if (self.RULES.all[key])
           return true;
       return false;
@@ -2427,8 +2427,8 @@ var require_validate = __commonJS({
       return typeof it.schema != "boolean";
     }
     function subSchemaObjCode(it, valid) {
-      const { schema: schema2, gen, opts } = it;
-      if (opts.$comment && schema2.$comment)
+      const { schema, gen, opts } = it;
+      if (opts.$comment && schema.$comment)
         commentKeyword(it);
       updateContext(it);
       checkAsyncSchema(it);
@@ -2448,14 +2448,14 @@ var require_validate = __commonJS({
       schemaKeywords(it, types, !checkedTypes, errsCount);
     }
     function checkRefsAndKeywords(it) {
-      const { schema: schema2, errSchemaPath, opts, self } = it;
-      if (schema2.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema2, self.RULES)) {
+      const { schema, errSchemaPath, opts, self } = it;
+      if (schema.$ref && opts.ignoreKeywordsWithRef && (0, util_1.schemaHasRulesButRef)(schema, self.RULES)) {
         self.logger.warn(`$ref: keywords ignored in schema at path "${errSchemaPath}"`);
       }
     }
     function checkNoDefault(it) {
-      const { schema: schema2, opts } = it;
-      if (schema2.default !== void 0 && opts.useDefaults && opts.strictSchema) {
+      const { schema, opts } = it;
+      if (schema.default !== void 0 && opts.useDefaults && opts.strictSchema) {
         (0, util_1.checkStrictMode)(it, "default is ignored in the schema root");
       }
     }
@@ -2468,8 +2468,8 @@ var require_validate = __commonJS({
       if (it.schema.$async && !it.schemaEnv.$async)
         throw new Error("async schema in sync schema");
     }
-    function commentKeyword({ gen, schemaEnv, schema: schema2, errSchemaPath, opts }) {
-      const msg = schema2.$comment;
+    function commentKeyword({ gen, schemaEnv, schema, errSchemaPath, opts }) {
+      const msg = schema.$comment;
       if (opts.$comment === true) {
         gen.code((0, codegen_1._)`${names_1.default.self}.logger.log(${msg})`);
       } else if (typeof opts.$comment == "function") {
@@ -2496,9 +2496,9 @@ var require_validate = __commonJS({
         gen.assign((0, codegen_1._)`${evaluated}.items`, items);
     }
     function schemaKeywords(it, types, typeErrors, errsCount) {
-      const { gen, schema: schema2, data, allErrors, opts, self } = it;
+      const { gen, schema, data, allErrors, opts, self } = it;
       const { RULES } = self;
-      if (schema2.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema2, RULES))) {
+      if (schema.$ref && (opts.ignoreKeywordsWithRef || !(0, util_1.schemaHasRulesButRef)(schema, RULES))) {
         gen.block(() => keywordCode(it, "$ref", RULES.all.$ref.definition));
         return;
       }
@@ -2510,7 +2510,7 @@ var require_validate = __commonJS({
         groupKeywords(RULES.post);
       });
       function groupKeywords(group) {
-        if (!(0, applicability_1.shouldUseGroup)(schema2, group))
+        if (!(0, applicability_1.shouldUseGroup)(schema, group))
           return;
         if (group.type) {
           gen.if((0, dataType_2.checkDataType)(group.type, data, opts.strictNumbers));
@@ -2528,12 +2528,12 @@ var require_validate = __commonJS({
       }
     }
     function iterateKeywords(it, group) {
-      const { gen, schema: schema2, opts: { useDefaults } } = it;
+      const { gen, schema, opts: { useDefaults } } = it;
       if (useDefaults)
         (0, defaults_1.assignDefaults)(it, group.type);
       gen.block(() => {
         for (const rule of group.rules) {
-          if ((0, applicability_1.shouldUseRule)(schema2, rule)) {
+          if ((0, applicability_1.shouldUseRule)(schema, rule)) {
             keywordCode(it, rule.keyword, rule.definition, group.type);
           }
         }
@@ -2878,17 +2878,17 @@ var require_compile = __commonJS({
         var _a;
         this.refs = {};
         this.dynamicAnchors = {};
-        let schema2;
+        let schema;
         if (typeof env.schema == "object")
-          schema2 = env.schema;
+          schema = env.schema;
         this.schema = env.schema;
         this.schemaId = env.schemaId;
         this.root = env.root || this;
-        this.baseId = (_a = env.baseId) !== null && _a !== void 0 ? _a : (0, resolve_1.normalizeId)(schema2 === null || schema2 === void 0 ? void 0 : schema2[env.schemaId || "$id"]);
+        this.baseId = (_a = env.baseId) !== null && _a !== void 0 ? _a : (0, resolve_1.normalizeId)(schema === null || schema === void 0 ? void 0 : schema[env.schemaId || "$id"]);
         this.schemaPath = env.schemaPath;
         this.localRefs = env.localRefs;
         this.meta = env.meta;
-        this.$async = schema2 === null || schema2 === void 0 ? void 0 : schema2.$async;
+        this.$async = schema === null || schema === void 0 ? void 0 : schema.$async;
         this.refs = {};
       }
     };
@@ -2987,10 +2987,10 @@ var require_compile = __commonJS({
         return schOrFunc;
       let _sch = resolve.call(this, root, ref);
       if (_sch === void 0) {
-        const schema2 = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
+        const schema = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
         const { schemaId } = this.opts;
-        if (schema2)
-          _sch = new SchemaEnv({ schema: schema2, schemaId, root, baseId });
+        if (schema)
+          _sch = new SchemaEnv({ schema, schemaId, root, baseId });
       }
       if (_sch === void 0)
         return;
@@ -3038,12 +3038,12 @@ var require_compile = __commonJS({
       if (!schOrRef.validate)
         compileSchema.call(this, schOrRef);
       if (id === (0, resolve_1.normalizeId)(ref)) {
-        const { schema: schema2 } = schOrRef;
+        const { schema } = schOrRef;
         const { schemaId } = this.opts;
-        const schId = schema2[schemaId];
+        const schId = schema[schemaId];
         if (schId)
           baseId = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, schId);
-        return new SchemaEnv({ schema: schema2, schemaId, root, baseId });
+        return new SchemaEnv({ schema, schemaId, root, baseId });
       }
       return getJsonPointer.call(this, p, schOrRef);
     }
@@ -3055,29 +3055,29 @@ var require_compile = __commonJS({
       "dependencies",
       "definitions"
     ]);
-    function getJsonPointer(parsedRef, { baseId, schema: schema2, root }) {
+    function getJsonPointer(parsedRef, { baseId, schema, root }) {
       var _a;
       if (((_a = parsedRef.fragment) === null || _a === void 0 ? void 0 : _a[0]) !== "/")
         return;
       for (const part of parsedRef.fragment.slice(1).split("/")) {
-        if (typeof schema2 === "boolean")
+        if (typeof schema === "boolean")
           return;
-        const partSchema = schema2[(0, util_1.unescapeFragment)(part)];
+        const partSchema = schema[(0, util_1.unescapeFragment)(part)];
         if (partSchema === void 0)
           return;
-        schema2 = partSchema;
-        const schId = typeof schema2 === "object" && schema2[this.opts.schemaId];
+        schema = partSchema;
+        const schId = typeof schema === "object" && schema[this.opts.schemaId];
         if (!PREVENT_SCOPE_CHANGE.has(part) && schId) {
           baseId = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, schId);
         }
       }
       let env;
-      if (typeof schema2 != "boolean" && schema2.$ref && !(0, util_1.schemaHasRulesButRef)(schema2, this.RULES)) {
-        const $ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, schema2.$ref);
+      if (typeof schema != "boolean" && schema.$ref && !(0, util_1.schemaHasRulesButRef)(schema, this.RULES)) {
+        const $ref = (0, resolve_1.resolveUrl)(this.opts.uriResolver, baseId, schema.$ref);
         env = resolveSchema.call(this, root, $ref);
       }
       const { schemaId } = this.opts;
-      env = env || new SchemaEnv({ schema: schema2, schemaId, root, baseId });
+      env = env || new SchemaEnv({ schema, schemaId, root, baseId });
       if (env.schema !== env.root.schema)
         return env;
       return void 0;
@@ -3654,49 +3654,49 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative2, options, skipNormalization) {
+    function resolveComponent(base, relative, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative2 = parse3(serialize(relative2, options), options);
+        relative = parse3(serialize(relative, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative2.scheme) {
-        target.scheme = relative2.scheme;
-        target.userinfo = relative2.userinfo;
-        target.host = relative2.host;
-        target.port = relative2.port;
-        target.path = removeDotSegments(relative2.path || "");
-        target.query = relative2.query;
+      if (!options.tolerant && relative.scheme) {
+        target.scheme = relative.scheme;
+        target.userinfo = relative.userinfo;
+        target.host = relative.host;
+        target.port = relative.port;
+        target.path = removeDotSegments(relative.path || "");
+        target.query = relative.query;
       } else {
-        if (relative2.userinfo !== void 0 || relative2.host !== void 0 || relative2.port !== void 0) {
-          target.userinfo = relative2.userinfo;
-          target.host = relative2.host;
-          target.port = relative2.port;
-          target.path = removeDotSegments(relative2.path || "");
-          target.query = relative2.query;
+        if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
+          target.userinfo = relative.userinfo;
+          target.host = relative.host;
+          target.port = relative.port;
+          target.path = removeDotSegments(relative.path || "");
+          target.query = relative.query;
         } else {
-          if (!relative2.path) {
+          if (!relative.path) {
             target.path = base.path;
-            if (relative2.query !== void 0) {
-              target.query = relative2.query;
+            if (relative.query !== void 0) {
+              target.query = relative.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative2.path[0] === "/") {
-              target.path = removeDotSegments(relative2.path);
+            if (relative.path[0] === "/") {
+              target.path = removeDotSegments(relative.path);
             } else {
               if ((base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0) && !base.path) {
-                target.path = "/" + relative2.path;
+                target.path = "/" + relative.path;
               } else if (!base.path) {
-                target.path = relative2.path;
+                target.path = relative.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative2.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
               }
               target.path = removeDotSegments(target.path);
             }
-            target.query = relative2.query;
+            target.query = relative.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3704,7 +3704,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative2.fragment;
+      target.fragment = relative.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4119,16 +4119,16 @@ var require_core = __commonJS({
           this.errors = v.errors;
         return valid;
       }
-      compile(schema2, _meta) {
-        const sch = this._addSchema(schema2, _meta);
+      compile(schema, _meta) {
+        const sch = this._addSchema(schema, _meta);
         return sch.validate || this._compileSchemaEnv(sch);
       }
-      compileAsync(schema2, meta) {
+      compileAsync(schema, meta) {
         if (typeof this.opts.loadSchema != "function") {
           throw new Error("options.loadSchema should be a function");
         }
         const { loadSchema } = this.opts;
-        return runCompileAsync.call(this, schema2, meta);
+        return runCompileAsync.call(this, schema, meta);
         async function runCompileAsync(_schema, _meta) {
           await loadMetaSchema.call(this, _schema.$schema);
           const sch = this._addSchema(_schema, _meta);
@@ -4174,37 +4174,37 @@ var require_core = __commonJS({
         }
       }
       // Adds schema to the instance
-      addSchema(schema2, key, _meta, _validateSchema = this.opts.validateSchema) {
-        if (Array.isArray(schema2)) {
-          for (const sch of schema2)
+      addSchema(schema, key, _meta, _validateSchema = this.opts.validateSchema) {
+        if (Array.isArray(schema)) {
+          for (const sch of schema)
             this.addSchema(sch, void 0, _meta, _validateSchema);
           return this;
         }
         let id;
-        if (typeof schema2 === "object") {
+        if (typeof schema === "object") {
           const { schemaId } = this.opts;
-          id = schema2[schemaId];
+          id = schema[schemaId];
           if (id !== void 0 && typeof id != "string") {
             throw new Error(`schema ${schemaId} must be string`);
           }
         }
         key = (0, resolve_1.normalizeId)(key || id);
         this._checkUnique(key);
-        this.schemas[key] = this._addSchema(schema2, _meta, key, _validateSchema, true);
+        this.schemas[key] = this._addSchema(schema, _meta, key, _validateSchema, true);
         return this;
       }
       // Add schema that will be used to validate other schemas
       // options in META_IGNORE_OPTIONS are alway set to false
-      addMetaSchema(schema2, key, _validateSchema = this.opts.validateSchema) {
-        this.addSchema(schema2, key, true, _validateSchema);
+      addMetaSchema(schema, key, _validateSchema = this.opts.validateSchema) {
+        this.addSchema(schema, key, true, _validateSchema);
         return this;
       }
       //  Validate schema against its meta-schema
-      validateSchema(schema2, throwOrLogError) {
-        if (typeof schema2 == "boolean")
+      validateSchema(schema, throwOrLogError) {
+        if (typeof schema == "boolean")
           return true;
         let $schema;
-        $schema = schema2.$schema;
+        $schema = schema.$schema;
         if ($schema !== void 0 && typeof $schema != "string") {
           throw new Error("$schema must be a string");
         }
@@ -4214,7 +4214,7 @@ var require_core = __commonJS({
           this.errors = null;
           return true;
         }
-        const valid = this.validate($schema, schema2);
+        const valid = this.validate($schema, schema);
         if (!valid && throwOrLogError) {
           const message = "schema is invalid: " + this.errorsText();
           if (this.opts.validateSchema === "log")
@@ -4357,9 +4357,9 @@ var require_core = __commonJS({
             if (typeof rule != "object")
               continue;
             const { $data } = rule.definition;
-            const schema2 = keywords[key];
-            if ($data && schema2)
-              keywords[key] = schemaOrData(schema2);
+            const schema = keywords[key];
+            if ($data && schema)
+              keywords[key] = schemaOrData(schema);
           }
         }
         return metaSchema;
@@ -4377,23 +4377,23 @@ var require_core = __commonJS({
           }
         }
       }
-      _addSchema(schema2, meta, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
+      _addSchema(schema, meta, baseId, validateSchema = this.opts.validateSchema, addSchema = this.opts.addUsedSchema) {
         let id;
         const { schemaId } = this.opts;
-        if (typeof schema2 == "object") {
-          id = schema2[schemaId];
+        if (typeof schema == "object") {
+          id = schema[schemaId];
         } else {
           if (this.opts.jtd)
             throw new Error("schema must be object");
-          else if (typeof schema2 != "boolean")
+          else if (typeof schema != "boolean")
             throw new Error("schema must be object or boolean");
         }
-        let sch = this._cache.get(schema2);
+        let sch = this._cache.get(schema);
         if (sch !== void 0)
           return sch;
         baseId = (0, resolve_1.normalizeId)(id || baseId);
-        const localRefs = resolve_1.getSchemaRefs.call(this, schema2, baseId);
-        sch = new compile_1.SchemaEnv({ schema: schema2, schemaId, meta, baseId, localRefs });
+        const localRefs = resolve_1.getSchemaRefs.call(this, schema, baseId);
+        sch = new compile_1.SchemaEnv({ schema, schemaId, meta, baseId, localRefs });
         this._cache.set(sch.schema, sch);
         if (addSchema && !baseId.startsWith("#")) {
           if (baseId)
@@ -4401,7 +4401,7 @@ var require_core = __commonJS({
           this.refs[baseId] = sch;
         }
         if (validateSchema)
-          this.validateSchema(schema2, true);
+          this.validateSchema(schema, true);
         return sch;
       }
       _checkUnique(id) {
@@ -4555,8 +4555,8 @@ var require_core = __commonJS({
     var $dataRef = {
       $ref: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#"
     };
-    function schemaOrData(schema2) {
-      return { anyOf: [schema2, $dataRef] };
+    function schemaOrData(schema) {
+      return { anyOf: [schema, $dataRef] };
     }
   }
 });
@@ -4856,7 +4856,7 @@ var require_pattern = __commonJS({
       $data: true,
       error: error2,
       code(cxt) {
-        const { gen, data, $data, schema: schema2, schemaCode, it } = cxt;
+        const { gen, data, $data, schema, schemaCode, it } = cxt;
         const u = it.opts.unicodeRegExp ? "u" : "";
         if ($data) {
           const { regExp } = it.opts.code;
@@ -4865,7 +4865,7 @@ var require_pattern = __commonJS({
           gen.try(() => gen.assign(valid, (0, codegen_1._)`${regExpCode}(${schemaCode}, ${u}).test(${data})`), () => gen.assign(valid, false));
           cxt.fail$data((0, codegen_1._)`!${valid}`);
         } else {
-          const regExp = (0, code_1.usePattern)(cxt, schema2);
+          const regExp = (0, code_1.usePattern)(cxt, schema);
           cxt.fail$data((0, codegen_1._)`!${regExp}.test(${data})`);
         }
       }
@@ -4922,11 +4922,11 @@ var require_required = __commonJS({
       $data: true,
       error: error2,
       code(cxt) {
-        const { gen, schema: schema2, schemaCode, data, $data, it } = cxt;
+        const { gen, schema, schemaCode, data, $data, it } = cxt;
         const { opts } = it;
-        if (!$data && schema2.length === 0)
+        if (!$data && schema.length === 0)
           return;
-        const useLoop = schema2.length >= opts.loopRequired;
+        const useLoop = schema.length >= opts.loopRequired;
         if (it.allErrors)
           allErrorsMode();
         else
@@ -4934,7 +4934,7 @@ var require_required = __commonJS({
         if (opts.strictRequired) {
           const props = cxt.parentSchema.properties;
           const { definedProperties } = cxt.it;
-          for (const requiredKey of schema2) {
+          for (const requiredKey of schema) {
             if ((props === null || props === void 0 ? void 0 : props[requiredKey]) === void 0 && !definedProperties.has(requiredKey)) {
               const schemaPath = it.schemaEnv.baseId + it.errSchemaPath;
               const msg = `required property "${requiredKey}" is not defined at "${schemaPath}" (strictRequired)`;
@@ -4946,7 +4946,7 @@ var require_required = __commonJS({
           if (useLoop || $data) {
             cxt.block$data(codegen_1.nil, loopAllRequired);
           } else {
-            for (const prop of schema2) {
+            for (const prop of schema) {
               (0, code_1.checkReportMissingProp)(cxt, prop);
             }
           }
@@ -4958,7 +4958,7 @@ var require_required = __commonJS({
             cxt.block$data(valid, () => loopUntilMissing(missing, valid));
             cxt.ok(valid);
           } else {
-            gen.if((0, code_1.checkMissingProp)(cxt, schema2, missing));
+            gen.if((0, code_1.checkMissingProp)(cxt, schema, missing));
             (0, code_1.reportMissingProp)(cxt, missing);
             gen.else();
           }
@@ -5045,8 +5045,8 @@ var require_uniqueItems = __commonJS({
       $data: true,
       error: error2,
       code(cxt) {
-        const { gen, data, $data, schema: schema2, parentSchema, schemaCode, it } = cxt;
-        if (!$data && !schema2)
+        const { gen, data, $data, schema, parentSchema, schemaCode, it } = cxt;
+        if (!$data && !schema)
           return;
         const valid = gen.let("valid");
         const itemTypes = parentSchema.items ? (0, dataType_1.getSchemaTypes)(parentSchema.items) : [];
@@ -5109,11 +5109,11 @@ var require_const = __commonJS({
       $data: true,
       error: error2,
       code(cxt) {
-        const { gen, data, $data, schemaCode, schema: schema2 } = cxt;
-        if ($data || schema2 && typeof schema2 == "object") {
+        const { gen, data, $data, schemaCode, schema } = cxt;
+        if ($data || schema && typeof schema == "object") {
           cxt.fail$data((0, codegen_1._)`!${(0, util_1.useFunc)(gen, equal_1.default)}(${data}, ${schemaCode})`);
         } else {
-          cxt.fail((0, codegen_1._)`${schema2} !== ${data}`);
+          cxt.fail((0, codegen_1._)`${schema} !== ${data}`);
         }
       }
     };
@@ -5139,10 +5139,10 @@ var require_enum = __commonJS({
       $data: true,
       error: error2,
       code(cxt) {
-        const { gen, data, $data, schema: schema2, schemaCode, it } = cxt;
-        if (!$data && schema2.length === 0)
+        const { gen, data, $data, schema, schemaCode, it } = cxt;
+        if (!$data && schema.length === 0)
           throw new Error("enum must have non-empty array");
-        const useLoop = schema2.length >= it.opts.loopEnum;
+        const useLoop = schema.length >= it.opts.loopEnum;
         let eql;
         const getEql = () => eql !== null && eql !== void 0 ? eql : eql = (0, util_1.useFunc)(gen, equal_1.default);
         let valid;
@@ -5150,10 +5150,10 @@ var require_enum = __commonJS({
           valid = gen.let("valid");
           cxt.block$data(valid, loopEnum);
         } else {
-          if (!Array.isArray(schema2))
+          if (!Array.isArray(schema))
             throw new Error("ajv implementation error");
           const vSchema = gen.const("vSchema", schemaCode);
-          valid = (0, codegen_1.or)(...schema2.map((_x, i) => equalCode(vSchema, i)));
+          valid = (0, codegen_1.or)(...schema.map((_x, i) => equalCode(vSchema, i)));
         }
         cxt.pass(valid);
         function loopEnum() {
@@ -5161,7 +5161,7 @@ var require_enum = __commonJS({
           gen.forOf("v", schemaCode, (v) => gen.if((0, codegen_1._)`${getEql()}(${data}, ${v})`, () => gen.assign(valid, true).break()));
         }
         function equalCode(vSchema, i) {
-          const sch = schema2[i];
+          const sch = schema[i];
           return typeof sch === "object" && sch !== null ? (0, codegen_1._)`${getEql()}(${data}, ${vSchema}[${i}])` : (0, codegen_1._)`${data} === ${sch}`;
         }
       }
@@ -5237,13 +5237,13 @@ var require_additionalItems = __commonJS({
       }
     };
     function validateAdditionalItems(cxt, items) {
-      const { gen, schema: schema2, data, keyword, it } = cxt;
+      const { gen, schema, data, keyword, it } = cxt;
       it.items = true;
       const len = gen.const("len", (0, codegen_1._)`${data}.length`);
-      if (schema2 === false) {
+      if (schema === false) {
         cxt.setParams({ len: items.length });
         cxt.pass((0, codegen_1._)`${len} <= ${items.length}`);
-      } else if (typeof schema2 == "object" && !(0, util_1.alwaysValidSchema)(it, schema2)) {
+      } else if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
         const valid = gen.var("valid", (0, codegen_1._)`${len} <= ${items.length}`);
         gen.if((0, codegen_1.not)(valid), () => validateItems(valid));
         cxt.ok(valid);
@@ -5276,11 +5276,11 @@ var require_items = __commonJS({
       schemaType: ["object", "array", "boolean"],
       before: "uniqueItems",
       code(cxt) {
-        const { schema: schema2, it } = cxt;
-        if (Array.isArray(schema2))
-          return validateTuple(cxt, "additionalItems", schema2);
+        const { schema, it } = cxt;
+        if (Array.isArray(schema))
+          return validateTuple(cxt, "additionalItems", schema);
         it.items = true;
-        if ((0, util_1.alwaysValidSchema)(it, schema2))
+        if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         cxt.ok((0, code_1.validateArray)(cxt));
       }
@@ -5355,10 +5355,10 @@ var require_items2020 = __commonJS({
       before: "uniqueItems",
       error: error2,
       code(cxt) {
-        const { schema: schema2, parentSchema, it } = cxt;
+        const { schema, parentSchema, it } = cxt;
         const { prefixItems } = parentSchema;
         it.items = true;
-        if ((0, util_1.alwaysValidSchema)(it, schema2))
+        if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         if (prefixItems)
           (0, additionalItems_1.validateAdditionalItems)(cxt, prefixItems);
@@ -5389,7 +5389,7 @@ var require_contains = __commonJS({
       trackErrors: true,
       error: error2,
       code(cxt) {
-        const { gen, schema: schema2, parentSchema, data, it } = cxt;
+        const { gen, schema, parentSchema, data, it } = cxt;
         let min;
         let max;
         const { minContains, maxContains } = parentSchema;
@@ -5410,7 +5410,7 @@ var require_contains = __commonJS({
           cxt.fail();
           return;
         }
-        if ((0, util_1.alwaysValidSchema)(it, schema2)) {
+        if ((0, util_1.alwaysValidSchema)(it, schema)) {
           let cond = (0, codegen_1._)`${len} >= ${min}`;
           if (max !== void 0)
             cond = (0, codegen_1._)`${cond} && ${len} <= ${max}`;
@@ -5495,14 +5495,14 @@ var require_dependencies = __commonJS({
         validateSchemaDeps(cxt, schDeps);
       }
     };
-    function splitDependencies({ schema: schema2 }) {
+    function splitDependencies({ schema }) {
       const propertyDeps = {};
       const schemaDeps = {};
-      for (const key in schema2) {
+      for (const key in schema) {
         if (key === "__proto__")
           continue;
-        const deps = Array.isArray(schema2[key]) ? propertyDeps : schemaDeps;
-        deps[key] = schema2[key];
+        const deps = Array.isArray(schema[key]) ? propertyDeps : schemaDeps;
+        deps[key] = schema[key];
       }
       return [propertyDeps, schemaDeps];
     }
@@ -5575,8 +5575,8 @@ var require_propertyNames = __commonJS({
       schemaType: ["object", "boolean"],
       error: error2,
       code(cxt) {
-        const { gen, schema: schema2, data, it } = cxt;
-        if ((0, util_1.alwaysValidSchema)(it, schema2))
+        const { gen, schema, data, it } = cxt;
+        if ((0, util_1.alwaysValidSchema)(it, schema))
           return;
         const valid = gen.name("valid");
         gen.forIn("key", data, (key) => {
@@ -5622,12 +5622,12 @@ var require_additionalProperties = __commonJS({
       trackErrors: true,
       error: error2,
       code(cxt) {
-        const { gen, schema: schema2, parentSchema, data, errsCount, it } = cxt;
+        const { gen, schema, parentSchema, data, errsCount, it } = cxt;
         if (!errsCount)
           throw new Error("ajv implementation error");
         const { allErrors, opts } = it;
         it.props = true;
-        if (opts.removeAdditional !== "all" && (0, util_1.alwaysValidSchema)(it, schema2))
+        if (opts.removeAdditional !== "all" && (0, util_1.alwaysValidSchema)(it, schema))
           return;
         const props = (0, code_1.allSchemaProperties)(parentSchema.properties);
         const patProps = (0, code_1.allSchemaProperties)(parentSchema.patternProperties);
@@ -5660,18 +5660,18 @@ var require_additionalProperties = __commonJS({
           gen.code((0, codegen_1._)`delete ${data}[${key}]`);
         }
         function additionalPropertyCode(key) {
-          if (opts.removeAdditional === "all" || opts.removeAdditional && schema2 === false) {
+          if (opts.removeAdditional === "all" || opts.removeAdditional && schema === false) {
             deleteAdditional(key);
             return;
           }
-          if (schema2 === false) {
+          if (schema === false) {
             cxt.setParams({ additionalProperty: key });
             cxt.error();
             if (!allErrors)
               gen.break();
             return;
           }
-          if (typeof schema2 == "object" && !(0, util_1.alwaysValidSchema)(it, schema2)) {
+          if (typeof schema == "object" && !(0, util_1.alwaysValidSchema)(it, schema)) {
             const valid = gen.name("valid");
             if (opts.removeAdditional === "failing") {
               applyAdditionalSchema(key, valid, false);
@@ -5721,18 +5721,18 @@ var require_properties = __commonJS({
       type: "object",
       schemaType: "object",
       code(cxt) {
-        const { gen, schema: schema2, parentSchema, data, it } = cxt;
+        const { gen, schema, parentSchema, data, it } = cxt;
         if (it.opts.removeAdditional === "all" && parentSchema.additionalProperties === void 0) {
           additionalProperties_1.default.code(new validate_1.KeywordCxt(it, additionalProperties_1.default, "additionalProperties"));
         }
-        const allProps = (0, code_1.allSchemaProperties)(schema2);
+        const allProps = (0, code_1.allSchemaProperties)(schema);
         for (const prop of allProps) {
           it.definedProperties.add(prop);
         }
         if (it.opts.unevaluated && allProps.length && it.props !== true) {
           it.props = util_1.mergeEvaluated.props(gen, (0, util_1.toHash)(allProps), it.props);
         }
-        const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema2[p]));
+        const properties = allProps.filter((p) => !(0, util_1.alwaysValidSchema)(it, schema[p]));
         if (properties.length === 0)
           return;
         const valid = gen.name("valid");
@@ -5750,7 +5750,7 @@ var require_properties = __commonJS({
           cxt.ok(valid);
         }
         function hasDefault(prop) {
-          return it.opts.useDefaults && !it.compositeRule && schema2[prop].default !== void 0;
+          return it.opts.useDefaults && !it.compositeRule && schema[prop].default !== void 0;
         }
         function applyPropertySchema(prop) {
           cxt.subschema({
@@ -5779,10 +5779,10 @@ var require_patternProperties = __commonJS({
       type: "object",
       schemaType: "object",
       code(cxt) {
-        const { gen, schema: schema2, data, parentSchema, it } = cxt;
+        const { gen, schema, data, parentSchema, it } = cxt;
         const { opts } = it;
-        const patterns = (0, code_1.allSchemaProperties)(schema2);
-        const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema2[p]));
+        const patterns = (0, code_1.allSchemaProperties)(schema);
+        const alwaysValidPatterns = patterns.filter((p) => (0, util_1.alwaysValidSchema)(it, schema[p]));
         if (patterns.length === 0 || alwaysValidPatterns.length === patterns.length && (!it.opts.unevaluated || it.props === true)) {
           return;
         }
@@ -5850,8 +5850,8 @@ var require_not = __commonJS({
       schemaType: ["object", "boolean"],
       trackErrors: true,
       code(cxt) {
-        const { gen, schema: schema2, it } = cxt;
-        if ((0, util_1.alwaysValidSchema)(it, schema2)) {
+        const { gen, schema, it } = cxt;
+        if ((0, util_1.alwaysValidSchema)(it, schema)) {
           cxt.fail();
           return;
         }
@@ -5904,12 +5904,12 @@ var require_oneOf = __commonJS({
       trackErrors: true,
       error: error2,
       code(cxt) {
-        const { gen, schema: schema2, parentSchema, it } = cxt;
-        if (!Array.isArray(schema2))
+        const { gen, schema, parentSchema, it } = cxt;
+        if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
         if (it.opts.discriminator && parentSchema.discriminator)
           return;
-        const schArr = schema2;
+        const schArr = schema;
         const valid = gen.let("valid", false);
         const passing = gen.let("passing", null);
         const schValid = gen.name("_valid");
@@ -5955,11 +5955,11 @@ var require_allOf = __commonJS({
       keyword: "allOf",
       schemaType: "array",
       code(cxt) {
-        const { gen, schema: schema2, it } = cxt;
-        if (!Array.isArray(schema2))
+        const { gen, schema, it } = cxt;
+        if (!Array.isArray(schema))
           throw new Error("ajv implementation error");
         const valid = gen.name("valid");
-        schema2.forEach((sch, i) => {
+        schema.forEach((sch, i) => {
           if ((0, util_1.alwaysValidSchema)(it, sch))
             return;
           const schCxt = cxt.subschema({ keyword: "allOf", schemaProp: i }, valid);
@@ -6034,8 +6034,8 @@ var require_if = __commonJS({
       }
     };
     function hasSchema(it, keyword) {
-      const schema2 = it.schema[keyword];
-      return schema2 !== void 0 && !(0, util_1.alwaysValidSchema)(it, schema2);
+      const schema = it.schema[keyword];
+      return schema !== void 0 && !(0, util_1.alwaysValidSchema)(it, schema);
     }
     exports.default = def;
   }
@@ -6124,7 +6124,7 @@ var require_format = __commonJS({
       $data: true,
       error: error2,
       code(cxt, ruleType) {
-        const { gen, data, $data, schema: schema2, schemaCode, it } = cxt;
+        const { gen, data, $data, schema, schemaCode, it } = cxt;
         const { opts, errSchemaPath, schemaEnv, self } = it;
         if (!opts.validateFormats)
           return;
@@ -6154,7 +6154,7 @@ var require_format = __commonJS({
           }
         }
         function validateFormat() {
-          const formatDef = self.formats[schema2];
+          const formatDef = self.formats[schema];
           if (!formatDef) {
             unknownFormat();
             return;
@@ -6171,12 +6171,12 @@ var require_format = __commonJS({
             }
             throw new Error(unknownMsg());
             function unknownMsg() {
-              return `unknown format "${schema2}" ignored in schema at path "${errSchemaPath}"`;
+              return `unknown format "${schema}" ignored in schema at path "${errSchemaPath}"`;
             }
           }
           function getFormat(fmtDef) {
-            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema2)}` : void 0;
-            const fmt = gen.scopeValue("formats", { key: schema2, ref: fmtDef, code });
+            const code = fmtDef instanceof RegExp ? (0, codegen_1.regexpCode)(fmtDef) : opts.code.formats ? (0, codegen_1._)`${opts.code.formats}${(0, codegen_1.getProperty)(schema)}` : void 0;
+            const fmt = gen.scopeValue("formats", { key: schema, ref: fmtDef, code });
             if (typeof fmtDef == "object" && !(fmtDef instanceof RegExp)) {
               return [fmtDef.type || "string", fmtDef.validate, (0, codegen_1._)`${fmt}.validate`];
             }
@@ -6287,15 +6287,15 @@ var require_discriminator = __commonJS({
       schemaType: "object",
       error: error2,
       code(cxt) {
-        const { gen, data, schema: schema2, parentSchema, it } = cxt;
+        const { gen, data, schema, parentSchema, it } = cxt;
         const { oneOf } = parentSchema;
         if (!it.opts.discriminator) {
           throw new Error("discriminator: requires discriminator option");
         }
-        const tagName = schema2.propertyName;
+        const tagName = schema.propertyName;
         if (typeof tagName != "string")
           throw new Error("discriminator: requires propertyName");
-        if (schema2.mapping)
+        if (schema.mapping)
           throw new Error("discriminator: mapping is not supported");
         if (!oneOf)
           throw new Error("discriminator: requires oneOf keyword");
@@ -9248,9 +9248,9 @@ var ZodArray = class _ZodArray extends ZodType {
     return this.min(1, message);
   }
 };
-ZodArray.create = (schema2, params) => {
+ZodArray.create = (schema, params) => {
   return new ZodArray({
-    type: schema2,
+    type: schema,
     minLength: null,
     maxLength: null,
     exactLength: null,
@@ -9258,30 +9258,30 @@ ZodArray.create = (schema2, params) => {
     ...processCreateParams(params)
   });
 };
-function deepPartialify(schema2) {
-  if (schema2 instanceof ZodObject) {
+function deepPartialify(schema) {
+  if (schema instanceof ZodObject) {
     const newShape = {};
-    for (const key in schema2.shape) {
-      const fieldSchema = schema2.shape[key];
+    for (const key in schema.shape) {
+      const fieldSchema = schema.shape[key];
       newShape[key] = ZodOptional.create(deepPartialify(fieldSchema));
     }
     return new ZodObject({
-      ...schema2._def,
+      ...schema._def,
       shape: () => newShape
     });
-  } else if (schema2 instanceof ZodArray) {
+  } else if (schema instanceof ZodArray) {
     return new ZodArray({
-      ...schema2._def,
-      type: deepPartialify(schema2.element)
+      ...schema._def,
+      type: deepPartialify(schema.element)
     });
-  } else if (schema2 instanceof ZodOptional) {
-    return ZodOptional.create(deepPartialify(schema2.unwrap()));
-  } else if (schema2 instanceof ZodNullable) {
-    return ZodNullable.create(deepPartialify(schema2.unwrap()));
-  } else if (schema2 instanceof ZodTuple) {
-    return ZodTuple.create(schema2.items.map((item) => deepPartialify(item)));
+  } else if (schema instanceof ZodOptional) {
+    return ZodOptional.create(deepPartialify(schema.unwrap()));
+  } else if (schema instanceof ZodNullable) {
+    return ZodNullable.create(deepPartialify(schema.unwrap()));
+  } else if (schema instanceof ZodTuple) {
+    return ZodTuple.create(schema.items.map((item) => deepPartialify(item)));
   } else {
-    return schema2;
+    return schema;
   }
 }
 var ZodObject = class _ZodObject extends ZodType {
@@ -9497,8 +9497,8 @@ var ZodObject = class _ZodObject extends ZodType {
   //   }) as any;
   //   return merged;
   // }
-  setKey(key, schema2) {
-    return this.augment({ [key]: schema2 });
+  setKey(key, schema) {
+    return this.augment({ [key]: schema });
   }
   // merge<Incoming extends AnyZodObject>(
   //   merging: Incoming
@@ -9944,10 +9944,10 @@ var ZodTuple = class _ZodTuple extends ZodType {
       status.dirty();
     }
     const items = [...ctx.data].map((item, itemIndex) => {
-      const schema2 = this._def.items[itemIndex] || this._def.rest;
-      if (!schema2)
+      const schema = this._def.items[itemIndex] || this._def.rest;
+      if (!schema)
         return null;
-      return schema2._parse(new ParseInputLazyPath(ctx, item, ctx.path, itemIndex));
+      return schema._parse(new ParseInputLazyPath(ctx, item, ctx.path, itemIndex));
     }).filter((x) => !!x);
     if (ctx.common.async) {
       return Promise.all(items).then((results) => {
@@ -10461,9 +10461,9 @@ var ZodPromise = class extends ZodType {
     }));
   }
 };
-ZodPromise.create = (schema2, params) => {
+ZodPromise.create = (schema, params) => {
   return new ZodPromise({
-    type: schema2,
+    type: schema,
     typeName: ZodFirstPartyTypeKind.ZodPromise,
     ...processCreateParams(params)
   });
@@ -10591,17 +10591,17 @@ var ZodEffects = class extends ZodType {
     util.assertNever(effect);
   }
 };
-ZodEffects.create = (schema2, effect, params) => {
+ZodEffects.create = (schema, effect, params) => {
   return new ZodEffects({
-    schema: schema2,
+    schema,
     typeName: ZodFirstPartyTypeKind.ZodEffects,
     effect,
     ...processCreateParams(params)
   });
 };
-ZodEffects.createWithPreprocess = (preprocess2, schema2, params) => {
+ZodEffects.createWithPreprocess = (preprocess2, schema, params) => {
   return new ZodEffects({
-    schema: schema2,
+    schema,
     effect: { type: "preprocess", transform: preprocess2 },
     typeName: ZodFirstPartyTypeKind.ZodEffects,
     ...processCreateParams(params)
@@ -11346,9 +11346,9 @@ var BIGINT_FORMAT_RANGES = {
   int64: [/* @__PURE__ */ BigInt("-9223372036854775808"), /* @__PURE__ */ BigInt("9223372036854775807")],
   uint64: [/* @__PURE__ */ BigInt(0), /* @__PURE__ */ BigInt("18446744073709551615")]
 };
-function pick(schema2, mask) {
+function pick(schema, mask) {
   const newShape = {};
-  const currDef = schema2._zod.def;
+  const currDef = schema._zod.def;
   for (const key in mask) {
     if (!(key in currDef.shape)) {
       throw new Error(`Unrecognized key: "${key}"`);
@@ -11357,15 +11357,15 @@ function pick(schema2, mask) {
       continue;
     newShape[key] = currDef.shape[key];
   }
-  return clone(schema2, {
-    ...schema2._zod.def,
+  return clone(schema, {
+    ...schema._zod.def,
     shape: newShape,
     checks: []
   });
 }
-function omit(schema2, mask) {
-  const newShape = { ...schema2._zod.def.shape };
-  const currDef = schema2._zod.def;
+function omit(schema, mask) {
+  const newShape = { ...schema._zod.def.shape };
+  const currDef = schema._zod.def;
   for (const key in mask) {
     if (!(key in currDef.shape)) {
       throw new Error(`Unrecognized key: "${key}"`);
@@ -11374,27 +11374,27 @@ function omit(schema2, mask) {
       continue;
     delete newShape[key];
   }
-  return clone(schema2, {
-    ...schema2._zod.def,
+  return clone(schema, {
+    ...schema._zod.def,
     shape: newShape,
     checks: []
   });
 }
-function extend(schema2, shape) {
+function extend(schema, shape) {
   if (!isPlainObject(shape)) {
     throw new Error("Invalid input to extend: expected a plain object");
   }
   const def = {
-    ...schema2._zod.def,
+    ...schema._zod.def,
     get shape() {
-      const _shape = { ...schema2._zod.def.shape, ...shape };
+      const _shape = { ...schema._zod.def.shape, ...shape };
       assignProp(this, "shape", _shape);
       return _shape;
     },
     checks: []
     // delete existing checks
   };
-  return clone(schema2, def);
+  return clone(schema, def);
 }
 function merge(a, b) {
   return clone(a, {
@@ -11409,8 +11409,8 @@ function merge(a, b) {
     // delete existing checks
   });
 }
-function partial(Class2, schema2, mask) {
-  const oldShape = schema2._zod.def.shape;
+function partial(Class2, schema, mask) {
+  const oldShape = schema._zod.def.shape;
   const shape = { ...oldShape };
   if (mask) {
     for (const key in mask) {
@@ -11432,14 +11432,14 @@ function partial(Class2, schema2, mask) {
       }) : oldShape[key];
     }
   }
-  return clone(schema2, {
-    ...schema2._zod.def,
+  return clone(schema, {
+    ...schema._zod.def,
     shape,
     checks: []
   });
 }
-function required(Class2, schema2, mask) {
-  const oldShape = schema2._zod.def.shape;
+function required(Class2, schema, mask) {
+  const oldShape = schema._zod.def.shape;
   const shape = { ...oldShape };
   if (mask) {
     for (const key in mask) {
@@ -11461,8 +11461,8 @@ function required(Class2, schema2, mask) {
       });
     }
   }
-  return clone(schema2, {
-    ...schema2._zod.def,
+  return clone(schema, {
+    ...schema._zod.def,
     shape,
     // optional: [],
     checks: []
@@ -11613,9 +11613,9 @@ function formatError(error2, _mapper) {
 }
 
 // node_modules/zod/v4/core/parse.js
-var _parse = (_Err) => (schema2, value, _ctx, _params) => {
+var _parse = (_Err) => (schema, value, _ctx, _params) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: false }) : { async: false };
-  const result = schema2._zod.run({ value, issues: [] }, ctx);
+  const result = schema._zod.run({ value, issues: [] }, ctx);
   if (result instanceof Promise) {
     throw new $ZodAsyncError();
   }
@@ -11627,9 +11627,9 @@ var _parse = (_Err) => (schema2, value, _ctx, _params) => {
   return result.value;
 };
 var parse = /* @__PURE__ */ _parse($ZodRealError);
-var _parseAsync = (_Err) => async (schema2, value, _ctx, params) => {
+var _parseAsync = (_Err) => async (schema, value, _ctx, params) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
-  let result = schema2._zod.run({ value, issues: [] }, ctx);
+  let result = schema._zod.run({ value, issues: [] }, ctx);
   if (result instanceof Promise)
     result = await result;
   if (result.issues.length) {
@@ -11640,9 +11640,9 @@ var _parseAsync = (_Err) => async (schema2, value, _ctx, params) => {
   return result.value;
 };
 var parseAsync = /* @__PURE__ */ _parseAsync($ZodRealError);
-var _safeParse = (_Err) => (schema2, value, _ctx) => {
+var _safeParse = (_Err) => (schema, value, _ctx) => {
   const ctx = _ctx ? { ..._ctx, async: false } : { async: false };
-  const result = schema2._zod.run({ value, issues: [] }, ctx);
+  const result = schema._zod.run({ value, issues: [] }, ctx);
   if (result instanceof Promise) {
     throw new $ZodAsyncError();
   }
@@ -11652,9 +11652,9 @@ var _safeParse = (_Err) => (schema2, value, _ctx) => {
   } : { success: true, data: result.value };
 };
 var safeParse = /* @__PURE__ */ _safeParse($ZodRealError);
-var _safeParseAsync = (_Err) => async (schema2, value, _ctx) => {
+var _safeParseAsync = (_Err) => async (schema, value, _ctx) => {
   const ctx = _ctx ? Object.assign(_ctx, { async: true }) : { async: true };
-  let result = schema2._zod.run({ value, issues: [] }, ctx);
+  let result = schema._zod.run({ value, issues: [] }, ctx);
   if (result instanceof Promise)
     result = await result;
   return result.issues.length ? {
@@ -13512,14 +13512,14 @@ var $ZodRegistry = class {
     this._map = /* @__PURE__ */ new Map();
     this._idmap = /* @__PURE__ */ new Map();
   }
-  add(schema2, ..._meta) {
+  add(schema, ..._meta) {
     const meta = _meta[0];
-    this._map.set(schema2, meta);
+    this._map.set(schema, meta);
     if (meta && typeof meta === "object" && "id" in meta) {
       if (this._idmap.has(meta.id)) {
         throw new Error(`ID ${meta.id} already exists in the registry`);
       }
-      this._idmap.set(meta.id, schema2);
+      this._idmap.set(meta.id, schema);
     }
     return this;
   }
@@ -13528,25 +13528,25 @@ var $ZodRegistry = class {
     this._idmap = /* @__PURE__ */ new Map();
     return this;
   }
-  remove(schema2) {
-    const meta = this._map.get(schema2);
+  remove(schema) {
+    const meta = this._map.get(schema);
     if (meta && typeof meta === "object" && "id" in meta) {
       this._idmap.delete(meta.id);
     }
-    this._map.delete(schema2);
+    this._map.delete(schema);
     return this;
   }
-  get(schema2) {
-    const p = schema2._zod.parent;
+  get(schema) {
+    const p = schema._zod.parent;
     if (p) {
       const pm = { ...this.get(p) ?? {} };
       delete pm.id;
-      return { ...pm, ...this._map.get(schema2) };
+      return { ...pm, ...this._map.get(schema) };
     }
-    return this._map.get(schema2);
+    return this._map.get(schema);
   }
-  has(schema2) {
-    return this._map.has(schema2);
+  has(schema) {
+    return this._map.has(schema);
   }
 };
 function registry() {
@@ -13975,22 +13975,22 @@ function _array(Class2, element, params) {
 function _custom(Class2, fn, _params) {
   const norm = normalizeParams(_params);
   norm.abort ?? (norm.abort = true);
-  const schema2 = new Class2({
+  const schema = new Class2({
     type: "custom",
     check: "custom",
     fn,
     ...norm
   });
-  return schema2;
+  return schema;
 }
 function _refine(Class2, fn, _params) {
-  const schema2 = new Class2({
+  const schema = new Class2({
     type: "custom",
     check: "custom",
     fn,
     ...normalizeParams(_params)
   });
-  return schema2;
+  return schema;
 }
 
 // node_modules/zod/v4/core/to-json-schema.js
@@ -14005,9 +14005,9 @@ var JSONSchemaGenerator = class {
     this.io = params?.io ?? "output";
     this.seen = /* @__PURE__ */ new Map();
   }
-  process(schema2, _params = { path: [], schemaPath: [] }) {
+  process(schema, _params = { path: [], schemaPath: [] }) {
     var _a;
-    const def = schema2._zod.def;
+    const def = schema._zod.def;
     const formatMap = {
       guid: "uuid",
       url: "uri",
@@ -14016,27 +14016,27 @@ var JSONSchemaGenerator = class {
       regex: ""
       // do not set
     };
-    const seen = this.seen.get(schema2);
+    const seen = this.seen.get(schema);
     if (seen) {
       seen.count++;
-      const isCycle = _params.schemaPath.includes(schema2);
+      const isCycle = _params.schemaPath.includes(schema);
       if (isCycle) {
         seen.cycle = _params.path;
       }
       return seen.schema;
     }
     const result = { schema: {}, count: 1, cycle: void 0, path: _params.path };
-    this.seen.set(schema2, result);
-    const overrideSchema = schema2._zod.toJSONSchema?.();
+    this.seen.set(schema, result);
+    const overrideSchema = schema._zod.toJSONSchema?.();
     if (overrideSchema) {
       result.schema = overrideSchema;
     } else {
       const params = {
         ..._params,
-        schemaPath: [..._params.schemaPath, schema2],
+        schemaPath: [..._params.schemaPath, schema],
         path: _params.path
       };
-      const parent = schema2._zod.parent;
+      const parent = schema._zod.parent;
       if (parent) {
         result.ref = parent;
         this.process(parent, params);
@@ -14047,7 +14047,7 @@ var JSONSchemaGenerator = class {
           case "string": {
             const json = _json;
             json.type = "string";
-            const { minimum, maximum, format, patterns, contentEncoding } = schema2._zod.bag;
+            const { minimum, maximum, format, patterns, contentEncoding } = schema._zod.bag;
             if (typeof minimum === "number")
               json.minLength = minimum;
             if (typeof maximum === "number")
@@ -14076,7 +14076,7 @@ var JSONSchemaGenerator = class {
           }
           case "number": {
             const json = _json;
-            const { minimum, maximum, format, multipleOf, exclusiveMaximum, exclusiveMinimum } = schema2._zod.bag;
+            const { minimum, maximum, format, multipleOf, exclusiveMaximum, exclusiveMinimum } = schema._zod.bag;
             if (typeof format === "string" && format.includes("int"))
               json.type = "integer";
             else
@@ -14158,7 +14158,7 @@ var JSONSchemaGenerator = class {
           }
           case "array": {
             const json = _json;
-            const { minimum, maximum } = schema2._zod.bag;
+            const { minimum, maximum } = schema._zod.bag;
             if (typeof minimum === "number")
               json.minItems = minimum;
             if (typeof maximum === "number")
@@ -14255,7 +14255,7 @@ var JSONSchemaGenerator = class {
                 path: [...params.path, "items"]
               });
             }
-            const { minimum, maximum } = schema2._zod.bag;
+            const { minimum, maximum } = schema._zod.bag;
             if (typeof minimum === "number")
               json.minItems = minimum;
             if (typeof maximum === "number")
@@ -14338,7 +14338,7 @@ var JSONSchemaGenerator = class {
               format: "binary",
               contentEncoding: "binary"
             };
-            const { minimum, maximum, mime } = schema2._zod.bag;
+            const { minimum, maximum, mime } = schema._zod.bag;
             if (minimum !== void 0)
               file.minLength = minimum;
             if (maximum !== void 0)
@@ -14412,7 +14412,7 @@ var JSONSchemaGenerator = class {
           }
           case "template_literal": {
             const json = _json;
-            const pattern = schema2._zod.pattern;
+            const pattern = schema._zod.pattern;
             if (!pattern)
               throw new Error("Pattern not found in template literal");
             json.type = "string";
@@ -14443,7 +14443,7 @@ var JSONSchemaGenerator = class {
             break;
           }
           case "lazy": {
-            const innerType = schema2._zod.innerType;
+            const innerType = schema._zod.innerType;
             this.process(innerType, params);
             result.ref = innerType;
             break;
@@ -14460,20 +14460,20 @@ var JSONSchemaGenerator = class {
         }
       }
     }
-    const meta = this.metadataRegistry.get(schema2);
+    const meta = this.metadataRegistry.get(schema);
     if (meta)
       Object.assign(result.schema, meta);
-    if (this.io === "input" && isTransforming(schema2)) {
+    if (this.io === "input" && isTransforming(schema)) {
       delete result.schema.examples;
       delete result.schema.default;
     }
     if (this.io === "input" && result.schema._prefault)
       (_a = result.schema).default ?? (_a.default = result.schema._prefault);
     delete result.schema._prefault;
-    const _result = this.seen.get(schema2);
+    const _result = this.seen.get(schema);
     return _result.schema;
   }
-  emit(schema2, _params) {
+  emit(schema, _params) {
     const params = {
       cycles: _params?.cycles ?? "ref",
       reused: _params?.reused ?? "inline",
@@ -14481,7 +14481,7 @@ var JSONSchemaGenerator = class {
       // uri: _params?.uri ?? ((id) => `${id}`),
       external: _params?.external ?? void 0
     };
-    const root = this.seen.get(schema2);
+    const root = this.seen.get(schema);
     if (!root)
       throw new Error("Unprocessed schema. This is a bug in Zod.");
     const makeURI = (entry) => {
@@ -14513,11 +14513,11 @@ var JSONSchemaGenerator = class {
       seen.def = { ...seen.schema };
       if (defId)
         seen.defId = defId;
-      const schema3 = seen.schema;
-      for (const key in schema3) {
-        delete schema3[key];
+      const schema2 = seen.schema;
+      for (const key in schema2) {
+        delete schema2[key];
       }
-      schema3.$ref = ref;
+      schema2.$ref = ref;
     };
     if (params.cycles === "throw") {
       for (const entry of this.seen.entries()) {
@@ -14531,13 +14531,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     for (const entry of this.seen.entries()) {
       const seen = entry[1];
-      if (schema2 === entry[0]) {
+      if (schema === entry[0]) {
         extractToDef(entry);
         continue;
       }
       if (params.external) {
         const ext = params.external.registry.get(entry[0])?.id;
-        if (schema2 !== entry[0] && ext) {
+        if (schema !== entry[0] && ext) {
           extractToDef(entry);
           continue;
         }
@@ -14560,8 +14560,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     const flattenRef = (zodSchema, params2) => {
       const seen = this.seen.get(zodSchema);
-      const schema3 = seen.def ?? seen.schema;
-      const _cached = { ...schema3 };
+      const schema2 = seen.def ?? seen.schema;
+      const _cached = { ...schema2 };
       if (seen.ref === null) {
         return;
       }
@@ -14571,17 +14571,17 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         flattenRef(ref, params2);
         const refSchema = this.seen.get(ref).schema;
         if (refSchema.$ref && params2.target === "draft-7") {
-          schema3.allOf = schema3.allOf ?? [];
-          schema3.allOf.push(refSchema);
+          schema2.allOf = schema2.allOf ?? [];
+          schema2.allOf.push(refSchema);
         } else {
-          Object.assign(schema3, refSchema);
-          Object.assign(schema3, _cached);
+          Object.assign(schema2, refSchema);
+          Object.assign(schema2, _cached);
         }
       }
       if (!seen.isParent)
         this.override({
           zodSchema,
-          jsonSchema: schema3,
+          jsonSchema: schema2,
           path: seen.path ?? []
         });
     };
@@ -14597,7 +14597,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       console.warn(`Invalid target: ${this.target}`);
     }
     if (params.external?.uri) {
-      const id = params.external.registry.get(schema2)?.id;
+      const id = params.external.registry.get(schema)?.id;
       if (!id)
         throw new Error("Schema is missing an `id` property");
       result.$id = params.external.uri(id);
@@ -14632,8 +14632,8 @@ function toJSONSchema(input, _params) {
     const gen2 = new JSONSchemaGenerator(_params);
     const defs = {};
     for (const entry of input._idmap.entries()) {
-      const [_, schema2] = entry;
-      gen2.process(schema2);
+      const [_, schema] = entry;
+      gen2.process(schema);
     }
     const schemas = {};
     const external = {
@@ -14642,8 +14642,8 @@ function toJSONSchema(input, _params) {
       defs
     };
     for (const entry of input._idmap.entries()) {
-      const [key, schema2] = entry;
-      schemas[key] = gen2.emit(schema2, {
+      const [key, schema] = entry;
+      schemas[key] = gen2.emit(schema, {
         ..._params,
         external
       });
@@ -14665,8 +14665,8 @@ function isTransforming(_schema, _ctx) {
   if (ctx.seen.has(_schema))
     return false;
   ctx.seen.add(_schema);
-  const schema2 = _schema;
-  const def = schema2._zod.def;
+  const schema = _schema;
+  const def = schema._zod.def;
   switch (def.type) {
     case "string":
     case "number":
@@ -14808,8 +14808,8 @@ function object(shape, params) {
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
-  const schema2 = s;
-  return !!schema2._zod;
+  const schema = s;
+  return !!schema._zod;
 }
 function objectFromShape(shape) {
   const values = Object.values(shape);
@@ -14823,33 +14823,33 @@ function objectFromShape(shape) {
     return objectType(shape);
   throw new Error("Mixed Zod versions detected in object shape.");
 }
-function safeParse2(schema2, data) {
-  if (isZ4Schema(schema2)) {
-    const result2 = safeParse(schema2, data);
+function safeParse2(schema, data) {
+  if (isZ4Schema(schema)) {
+    const result2 = safeParse(schema, data);
     return result2;
   }
-  const v3Schema = schema2;
+  const v3Schema = schema;
   const result = v3Schema.safeParse(data);
   return result;
 }
-async function safeParseAsync2(schema2, data) {
-  if (isZ4Schema(schema2)) {
-    const result2 = await safeParseAsync(schema2, data);
+async function safeParseAsync2(schema, data) {
+  if (isZ4Schema(schema)) {
+    const result2 = await safeParseAsync(schema, data);
     return result2;
   }
-  const v3Schema = schema2;
+  const v3Schema = schema;
   const result = await v3Schema.safeParseAsync(data);
   return result;
 }
-function getObjectShape(schema2) {
-  if (!schema2)
+function getObjectShape(schema) {
+  if (!schema)
     return void 0;
   let rawShape;
-  if (isZ4Schema(schema2)) {
-    const v4Schema = schema2;
+  if (isZ4Schema(schema)) {
+    const v4Schema = schema;
     rawShape = v4Schema._zod?.def?.shape;
   } else {
-    const v3Schema = schema2;
+    const v3Schema = schema;
     rawShape = v3Schema.shape;
   }
   if (!rawShape)
@@ -14863,29 +14863,29 @@ function getObjectShape(schema2) {
   }
   return rawShape;
 }
-function normalizeObjectSchema(schema2) {
-  if (!schema2)
+function normalizeObjectSchema(schema) {
+  if (!schema)
     return void 0;
-  if (typeof schema2 === "object") {
-    const asV3 = schema2;
-    const asV4 = schema2;
+  if (typeof schema === "object") {
+    const asV3 = schema;
+    const asV4 = schema;
     if (!asV3._def && !asV4._zod) {
-      const values = Object.values(schema2);
+      const values = Object.values(schema);
       if (values.length > 0 && values.every((v) => typeof v === "object" && v !== null && (v._def !== void 0 || v._zod !== void 0 || typeof v.parse === "function"))) {
-        return objectFromShape(schema2);
+        return objectFromShape(schema);
       }
     }
   }
-  if (isZ4Schema(schema2)) {
-    const v4Schema = schema2;
+  if (isZ4Schema(schema)) {
+    const v4Schema = schema;
     const def = v4Schema._zod?.def;
     if (def && (def.type === "object" || def.shape !== void 0)) {
-      return schema2;
+      return schema;
     }
   } else {
-    const v3Schema = schema2;
+    const v3Schema = schema;
     if (v3Schema.shape !== void 0) {
-      return schema2;
+      return schema;
     }
   }
   return void 0;
@@ -14925,23 +14925,23 @@ function getParseErrorMessage(error2) {
   }
   return String(error2);
 }
-function getSchemaDescription(schema2) {
-  return schema2.description;
+function getSchemaDescription(schema) {
+  return schema.description;
 }
-function isSchemaOptional(schema2) {
-  if (isZ4Schema(schema2)) {
-    const v4Schema = schema2;
+function isSchemaOptional(schema) {
+  if (isZ4Schema(schema)) {
+    const v4Schema = schema;
     return v4Schema._zod?.def?.type === "optional";
   }
-  const v3Schema = schema2;
-  if (typeof schema2.isOptional === "function") {
-    return schema2.isOptional();
+  const v3Schema = schema;
+  if (typeof schema.isOptional === "function") {
+    return schema.isOptional();
   }
   return v3Schema._def?.typeName === "ZodOptional";
 }
-function getLiteralValue(schema2) {
-  if (isZ4Schema(schema2)) {
-    const v4Schema = schema2;
+function getLiteralValue(schema) {
+  if (isZ4Schema(schema)) {
+    const v4Schema = schema;
     const def2 = v4Schema._zod?.def;
     if (def2) {
       if (def2.value !== void 0)
@@ -14951,7 +14951,7 @@ function getLiteralValue(schema2) {
       }
     }
   }
-  const v3Schema = schema2;
+  const v3Schema = schema;
   const def = v3Schema._def;
   if (def) {
     if (def.value !== void 0)
@@ -14960,7 +14960,7 @@ function getLiteralValue(schema2) {
       return def.values[0];
     }
   }
-  const directValue = schema2.value;
+  const directValue = schema.value;
   if (directValue !== void 0)
     return directValue;
   return void 0;
@@ -15654,8 +15654,8 @@ function superRefine(fn) {
   });
   return ch;
 }
-function preprocess(fn, schema2) {
-  return pipe(transform(fn), schema2);
+function preprocess(fn, schema) {
+  return pipe(transform(fn), schema);
 }
 
 // node_modules/zod/v4/classic/external.js
@@ -17480,16 +17480,16 @@ function parseIntersectionDef(def, refs) {
   ].filter((x) => !!x);
   let unevaluatedProperties = refs.target === "jsonSchema2019-09" ? { unevaluatedProperties: false } : void 0;
   const mergedAllOf = [];
-  allOf.forEach((schema2) => {
-    if (isJsonSchema7AllOfType(schema2)) {
-      mergedAllOf.push(...schema2.allOf);
-      if (schema2.unevaluatedProperties === void 0) {
+  allOf.forEach((schema) => {
+    if (isJsonSchema7AllOfType(schema)) {
+      mergedAllOf.push(...schema.allOf);
+      if (schema.unevaluatedProperties === void 0) {
         unevaluatedProperties = void 0;
       }
     } else {
-      let nestedSchema = schema2;
-      if ("additionalProperties" in schema2 && schema2.additionalProperties === false) {
-        const { additionalProperties, ...rest } = schema2;
+      let nestedSchema = schema;
+      if ("additionalProperties" in schema && schema.additionalProperties === false) {
+        const { additionalProperties, ...rest } = schema;
         nestedSchema = rest;
       } else {
         unevaluatedProperties = void 0;
@@ -17716,60 +17716,60 @@ function escapeNonAlphaNumeric(source) {
   }
   return result;
 }
-function addFormat(schema2, value, message, refs) {
-  if (schema2.format || schema2.anyOf?.some((x) => x.format)) {
-    if (!schema2.anyOf) {
-      schema2.anyOf = [];
+function addFormat(schema, value, message, refs) {
+  if (schema.format || schema.anyOf?.some((x) => x.format)) {
+    if (!schema.anyOf) {
+      schema.anyOf = [];
     }
-    if (schema2.format) {
-      schema2.anyOf.push({
-        format: schema2.format,
-        ...schema2.errorMessage && refs.errorMessages && {
-          errorMessage: { format: schema2.errorMessage.format }
+    if (schema.format) {
+      schema.anyOf.push({
+        format: schema.format,
+        ...schema.errorMessage && refs.errorMessages && {
+          errorMessage: { format: schema.errorMessage.format }
         }
       });
-      delete schema2.format;
-      if (schema2.errorMessage) {
-        delete schema2.errorMessage.format;
-        if (Object.keys(schema2.errorMessage).length === 0) {
-          delete schema2.errorMessage;
+      delete schema.format;
+      if (schema.errorMessage) {
+        delete schema.errorMessage.format;
+        if (Object.keys(schema.errorMessage).length === 0) {
+          delete schema.errorMessage;
         }
       }
     }
-    schema2.anyOf.push({
+    schema.anyOf.push({
       format: value,
       ...message && refs.errorMessages && { errorMessage: { format: message } }
     });
   } else {
-    setResponseValueAndErrors(schema2, "format", value, message, refs);
+    setResponseValueAndErrors(schema, "format", value, message, refs);
   }
 }
-function addPattern(schema2, regex, message, refs) {
-  if (schema2.pattern || schema2.allOf?.some((x) => x.pattern)) {
-    if (!schema2.allOf) {
-      schema2.allOf = [];
+function addPattern(schema, regex, message, refs) {
+  if (schema.pattern || schema.allOf?.some((x) => x.pattern)) {
+    if (!schema.allOf) {
+      schema.allOf = [];
     }
-    if (schema2.pattern) {
-      schema2.allOf.push({
-        pattern: schema2.pattern,
-        ...schema2.errorMessage && refs.errorMessages && {
-          errorMessage: { pattern: schema2.errorMessage.pattern }
+    if (schema.pattern) {
+      schema.allOf.push({
+        pattern: schema.pattern,
+        ...schema.errorMessage && refs.errorMessages && {
+          errorMessage: { pattern: schema.errorMessage.pattern }
         }
       });
-      delete schema2.pattern;
-      if (schema2.errorMessage) {
-        delete schema2.errorMessage.pattern;
-        if (Object.keys(schema2.errorMessage).length === 0) {
-          delete schema2.errorMessage;
+      delete schema.pattern;
+      if (schema.errorMessage) {
+        delete schema.errorMessage.pattern;
+        if (Object.keys(schema.errorMessage).length === 0) {
+          delete schema.errorMessage;
         }
       }
     }
-    schema2.allOf.push({
+    schema.allOf.push({
       pattern: stringifyRegExpWithFlags(regex, refs),
       ...message && refs.errorMessages && { errorMessage: { pattern: message } }
     });
   } else {
-    setResponseValueAndErrors(schema2, "pattern", stringifyRegExpWithFlags(regex, refs), message, refs);
+    setResponseValueAndErrors(schema, "pattern", stringifyRegExpWithFlags(regex, refs), message, refs);
   }
 }
 function stringifyRegExpWithFlags(regex, refs) {
@@ -17867,7 +17867,7 @@ function parseRecordDef(def, refs) {
       additionalProperties: refs.rejectedAdditionalProperties
     };
   }
-  const schema2 = {
+  const schema = {
     type: "object",
     additionalProperties: parseDef(def.valueType._def, {
       ...refs,
@@ -17875,17 +17875,17 @@ function parseRecordDef(def, refs) {
     }) ?? refs.allowedAdditionalProperties
   };
   if (refs.target === "openApi3") {
-    return schema2;
+    return schema;
   }
   if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodString && def.keyType._def.checks?.length) {
     const { type, ...keyType } = parseStringDef(def.keyType._def, refs);
     return {
-      ...schema2,
+      ...schema,
       propertyNames: keyType
     };
   } else if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodEnum) {
     return {
-      ...schema2,
+      ...schema,
       propertyNames: {
         enum: def.keyType._def.values
       }
@@ -17893,11 +17893,11 @@ function parseRecordDef(def, refs) {
   } else if (def.keyType?._def.typeName === ZodFirstPartyTypeKind.ZodBranded && def.keyType._def.type._def.typeName === ZodFirstPartyTypeKind.ZodString && def.keyType._def.type._def.checks?.length) {
     const { type, ...keyType } = parseBrandedDef(def.keyType._def, refs);
     return {
-      ...schema2,
+      ...schema,
       propertyNames: keyType
     };
   }
-  return schema2;
+  return schema;
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/map.js
@@ -18170,9 +18170,9 @@ function decideAdditionalProperties(def, refs) {
       return refs.removeAdditionalStrategy === "strict" ? refs.allowedAdditionalProperties : refs.rejectedAdditionalProperties;
   }
 }
-function safeIsOptional(schema2) {
+function safeIsOptional(schema) {
   try {
-    return schema2.isOptional();
+    return schema.isOptional();
   } catch {
     return true;
   }
@@ -18228,18 +18228,18 @@ function parseSetDef(def, refs) {
     ...refs,
     currentPath: [...refs.currentPath, "items"]
   });
-  const schema2 = {
+  const schema = {
     type: "array",
     uniqueItems: true,
     items
   };
   if (def.minSize) {
-    setResponseValueAndErrors(schema2, "minItems", def.minSize.value, def.minSize.message, refs);
+    setResponseValueAndErrors(schema, "minItems", def.minSize.value, def.minSize.message, refs);
   }
   if (def.maxSize) {
-    setResponseValueAndErrors(schema2, "maxItems", def.maxSize.value, def.maxSize.message, refs);
+    setResponseValueAndErrors(schema, "maxItems", def.maxSize.value, def.maxSize.message, refs);
   }
-  return schema2;
+  return schema;
 }
 
 // node_modules/zod-to-json-schema/dist/esm/parsers/tuple.js
@@ -18420,17 +18420,17 @@ var addMeta = (def, refs, jsonSchema) => {
 };
 
 // node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
-var zodToJsonSchema = (schema2, options) => {
+var zodToJsonSchema = (schema, options) => {
   const refs = getRefs(options);
-  let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema3]) => ({
+  let definitions = typeof options === "object" && options.definitions ? Object.entries(options.definitions).reduce((acc, [name2, schema2]) => ({
     ...acc,
-    [name2]: parseDef(schema3._def, {
+    [name2]: parseDef(schema2._def, {
       ...refs,
       currentPath: [...refs.basePath, refs.definitionPath, name2]
     }, true) ?? parseAnyDef(refs)
   }), {}) : void 0;
   const name = typeof options === "string" ? options : options?.nameStrategy === "title" ? void 0 : options?.name;
-  const main = parseDef(schema2._def, name === void 0 ? refs : {
+  const main = parseDef(schema._def, name === void 0 ? refs : {
     ...refs,
     currentPath: [...refs.basePath, refs.definitionPath, name]
   }, false) ?? parseAnyDef(refs);
@@ -18491,20 +18491,20 @@ function mapMiniTarget(t) {
     return "draft-2020-12";
   return "draft-7";
 }
-function toJsonSchemaCompat(schema2, opts) {
-  if (isZ4Schema(schema2)) {
-    return toJSONSchema(schema2, {
+function toJsonSchemaCompat(schema, opts) {
+  if (isZ4Schema(schema)) {
+    return toJSONSchema(schema, {
       target: mapMiniTarget(opts?.target),
       io: opts?.pipeStrategy ?? "input"
     });
   }
-  return zodToJsonSchema(schema2, {
+  return zodToJsonSchema(schema, {
     strictUnions: opts?.strictUnions ?? true,
     pipeStrategy: opts?.pipeStrategy ?? "input"
   });
 }
-function getMethodLiteral(schema2) {
-  const shape = getObjectShape(schema2);
+function getMethodLiteral(schema) {
+  const shape = getObjectShape(schema);
   const methodSchema = shape?.method;
   if (!methodSchema) {
     throw new Error("Schema is missing a method literal");
@@ -18515,8 +18515,8 @@ function getMethodLiteral(schema2) {
   }
   return value;
 }
-function parseWithCompat(schema2, data) {
-  const result = safeParse2(schema2, data);
+function parseWithCompat(schema, data) {
+  const result = safeParse2(schema, data);
   if (!result.success) {
     throw result.error;
   }
@@ -19524,8 +19524,8 @@ var AjvJsonSchemaValidator = class {
    * @param schema - Standard JSON Schema object
    * @returns A validator function that validates input data
    */
-  getValidator(schema2) {
-    const ajvValidator = "$id" in schema2 && typeof schema2.$id === "string" ? this._ajv.getSchema(schema2.$id) ?? this._ajv.compile(schema2) : this._ajv.compile(schema2);
+  getValidator(schema) {
+    const ajvValidator = "$id" in schema && typeof schema.$id === "string" ? this._ajv.getSchema(schema.$id) ?? this._ajv.compile(schema) : this._ajv.compile(schema);
     return (input) => {
       const valid = ajvValidator(input);
       if (valid) {
@@ -20166,11 +20166,11 @@ var Server = class extends Protocol {
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
 var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
-function isCompletable(schema2) {
-  return !!schema2 && typeof schema2 === "object" && COMPLETABLE_SYMBOL in schema2;
+function isCompletable(schema) {
+  return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
 }
-function getCompleter(schema2) {
-  const meta = schema2[COMPLETABLE_SYMBOL];
+function getCompleter(schema) {
+  const meta = schema[COMPLETABLE_SYMBOL];
   return meta?.complete;
 }
 var McpZodTypeKind;
@@ -20989,20 +20989,20 @@ function isZodRawShapeCompat(obj) {
   }
   return Object.values(obj).some(isZodTypeLike);
 }
-function getZodSchemaObject(schema2) {
-  if (!schema2) {
+function getZodSchemaObject(schema) {
+  if (!schema) {
     return void 0;
   }
-  if (isZodRawShapeCompat(schema2)) {
-    return objectFromShape(schema2);
+  if (isZodRawShapeCompat(schema)) {
+    return objectFromShape(schema);
   }
-  if (!isZodSchemaInstance(schema2)) {
+  if (!isZodSchemaInstance(schema)) {
     throw new Error("inputSchema must be a Zod schema or raw shape, received an unrecognized object");
   }
-  return schema2;
+  return schema;
 }
-function promptArgumentsFromSchema(schema2) {
-  const shape = getObjectShape(schema2);
+function promptArgumentsFromSchema(schema) {
+  const shape = getObjectShape(schema);
   if (!shape)
     return [];
   return Object.entries(shape).map(([name, field]) => {
@@ -21015,8 +21015,8 @@ function promptArgumentsFromSchema(schema2) {
     };
   });
 }
-function getMethodValue(schema2) {
-  const shape = getObjectShape(schema2);
+function getMethodValue(schema) {
+  const shape = getObjectShape(schema);
   const methodSchema = shape?.method;
   if (!methodSchema) {
     throw new Error("Schema is missing a method literal");
@@ -21151,18 +21151,10 @@ var StdioServerTransport = class {
 };
 
 // src/bridge.ts
-async function pingInfo(bridge2) {
-  const raw = await bridge2.pingRaw();
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new Error("\u30D6\u30EA\u30C3\u30B8\u306E /ping \u5FDC\u7B54\u304C JSON \u3068\u3057\u3066\u8AAD\u3081\u307E\u305B\u3093\u3002\u30B2\u30FC\u30E0\u3068\u30D7\u30E9\u30B0\u30A4\u30F3\u306E\u72B6\u614B\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044");
-  }
-}
 var BridgeUnreachableError = class extends Error {
   constructor(baseUrl) {
     super(
-      `\u30D6\u30EA\u30C3\u30B8 ${baseUrl} \u306B\u63A5\u7D9A\u3067\u304D\u307E\u305B\u3093\u3002\u30B2\u30FC\u30E0\u672A\u8D77\u52D5\u304B\u30D7\u30E9\u30B0\u30A4\u30F3\u672A\u30ED\u30FC\u30C9\u306E\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059\u3002COM3D2.5 \u3092\u8D77\u52D5\u3057\u3001BepInEx/LogOutput.log \u306B "COM3D25.DevBridge listening" \u304C\u51FA\u3066\u3044\u308B\u304B\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u4E00\u5EA6\u3067\u3082\u63A5\u7D9A\u3067\u304D\u3066\u3044\u308C\u3070\u3001\u30B2\u30FC\u30E0\u672A\u8D77\u52D5\u3067\u3082 tail_log \u3067\u30ED\u30B0\u3092\u8AAD\u3081\u307E\u3059\uFF08\u672A\u63A5\u7D9A\u306A\u3089 GAME_DIR \u74B0\u5883\u5909\u6570\u3067\u30B2\u30FC\u30E0\u30D5\u30A9\u30EB\u30C0\u3092\u6307\u5B9A\uFF09\u3002\u30D6\u30EA\u30C3\u30B8\u306E\u30DD\u30FC\u30C8\u3092\u5909\u3048\u3066\u3044\u308B\u5834\u5408\u306F\u3001\u74B0\u5883\u5909\u6570 BRIDGE_URL \u3092\u540C\u3058\u30DD\u30FC\u30C8\u306B\u5408\u308F\u305B\u3066\u304F\u3060\u3055\u3044\u3002`
+      `\u30D6\u30EA\u30C3\u30B8 ${baseUrl} \u306B\u63A5\u7D9A\u3067\u304D\u307E\u305B\u3093\u3002\u30B2\u30FC\u30E0\u672A\u8D77\u52D5\u304B\u30D7\u30E9\u30B0\u30A4\u30F3\u672A\u30ED\u30FC\u30C9\u306E\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059\u3002CRC 3D 3 \u3092\u8D77\u52D5\u3057\u3001BepInEx/LogOutput.log \u306B "CRC3D3.DevBridge listening" \u304C\u51FA\u3066\u3044\u308B\u304B\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002\u4E00\u5EA6\u3067\u3082\u63A5\u7D9A\u3067\u304D\u3066\u3044\u308C\u3070\u3001\u30B2\u30FC\u30E0\u672A\u8D77\u52D5\u3067\u3082 tail_log \u3067\u30ED\u30B0\u3092\u8AAD\u3081\u307E\u3059\uFF08\u672A\u63A5\u7D9A\u306A\u3089 GAME_DIR \u74B0\u5883\u5909\u6570\u3067\u30B2\u30FC\u30E0\u30D5\u30A9\u30EB\u30C0\u3092\u6307\u5B9A\uFF09\u3002\u30D6\u30EA\u30C3\u30B8\u306E\u30DD\u30FC\u30C8\u3092\u5909\u3048\u3066\u3044\u308B\u5834\u5408\u306F\u3001\u74B0\u5883\u5909\u6570 BRIDGE_URL \u3092\u540C\u3058\u30DD\u30FC\u30C8\u306B\u5408\u308F\u305B\u3066\u304F\u3060\u3055\u3044\u3002`
     );
     this.name = "BridgeUnreachableError";
   }
@@ -21266,12 +21258,12 @@ var BridgeClient = class {
 import { fileURLToPath } from "node:url";
 import { isAbsolute, join } from "node:path";
 function loadConfig(env = process.env, moduleUrl = import.meta.url) {
-  const requested = env.COM3D25_DEVBRIDGE_DATA_DIR;
+  const requested = env.CRC3D3_DEVBRIDGE_DATA_DIR;
   const usable = requested && isAbsolute(requested) && !requested.includes("${");
   const dataDir = usable ? requested : fileURLToPath(new URL("..", moduleUrl));
   return {
     // 空文字・空白は未設定と同じ扱いにする（設定 UI などから空で渡ってきても既定に落とす）
-    bridgeUrl: env.BRIDGE_URL?.trim() || "http://127.0.0.1:24574",
+    bridgeUrl: env.BRIDGE_URL?.trim() || "http://127.0.0.1:24575",
     gameDirOverride: env.GAME_DIR,
     // 通常は不要（ブリッジの /ping から自動解決する）
     gameDirCacheFile: join(dataDir, ".game-dir"),
@@ -21365,7 +21357,7 @@ function registerBasicTools(server2, bridge2, config3) {
   server2.registerTool(
     "eval_csharp",
     {
-      description: "\u7A3C\u50CD\u4E2D\u306E COM3D2.5 \u5185\u3067 C# \u30B3\u30FC\u30C9\u3092\u8A55\u4FA1\u3059\u308B\uFF08\u30E1\u30A4\u30F3\u30B9\u30EC\u30C3\u30C9\u5B9F\u884C\uFF09\u3002\u5F0F\u306A\u3089\u5024\u3092\u8FD4\u3057\u3001\u8907\u6570\u6587\u30FB\u5909\u6570\u5BA3\u8A00\u3082\u66F8\u3051\u308B\u3002REPL \u72B6\u614B\uFF08\u5909\u6570\u30FBusing\uFF09\u306F\u547C\u3073\u51FA\u3057\u3092\u307E\u305F\u3044\u3067\u4FDD\u6301\u3055\u308C\u308B\u306E\u3067\u3001\u63A2\u7D22\u306F\u5C0F\u3055\u304F\u523B\u3093\u3067\u7A4D\u307F\u4E0A\u3052\u3089\u308C\u308B\u3002compile error \u304C\u7D9A\u304F\u306A\u3089\u8A55\u4FA1\u5668\u306E\u72B6\u614B\u7834\u640D\u3092\u7591\u3044 reset_evaluator \u3092\u4F7F\u3046\u3002",
+      description: "\u7A3C\u50CD\u4E2D\u306E CRC 3D 3 \u5185\u3067 C# \u30B3\u30FC\u30C9\u3092\u8A55\u4FA1\u3059\u308B\uFF08\u30E1\u30A4\u30F3\u30B9\u30EC\u30C3\u30C9\u5B9F\u884C\uFF09\u3002\u5F0F\u306A\u3089\u5024\u3092\u8FD4\u3057\u3001\u8907\u6570\u6587\u30FB\u5909\u6570\u5BA3\u8A00\u3082\u66F8\u3051\u308B\u3002REPL \u72B6\u614B\uFF08\u5909\u6570\u30FBusing\uFF09\u306F\u547C\u3073\u51FA\u3057\u3092\u307E\u305F\u3044\u3067\u4FDD\u6301\u3055\u308C\u308B\u306E\u3067\u3001\u63A2\u7D22\u306F\u5C0F\u3055\u304F\u523B\u3093\u3067\u7A4D\u307F\u4E0A\u3052\u3089\u308C\u308B\u3002compile error \u304C\u7D9A\u304F\u306A\u3089\u8A55\u4FA1\u5668\u306E\u72B6\u614B\u7834\u640D\u3092\u7591\u3044 reset_evaluator \u3092\u4F7F\u3046\u3002",
       inputSchema: { code: external_exports.string().describe("\u8A55\u4FA1\u3059\u308B C# \u30B3\u30FC\u30C9") }
     },
     wrap(async (args) => bridgeResult(await bridge2.evalCs(args.code)))
@@ -21444,7 +21436,7 @@ function registerBasicTools(server2, bridge2, config3) {
     {
       description: '\u6307\u5B9A\u30E1\u30BD\u30C3\u30C9\u3092 Harmony \u30D1\u30C3\u30C1\u3067\u8A08\u6E2C\u958B\u59CB\u3057\u3001profile id \u3092\u8FD4\u3059\u3002\u7D50\u679C\u306F profile_read \u3067\u8AAD\u307F\u51FA\u3059\u3002\u547C\u3073\u51FA\u3057\u56DE\u6570/\u30D5\u30EC\u30FC\u30E0\u30FBms\uFF08\u5408\u8A08/\u5E73\u5747/\u6700\u5927\uFF09\u30FBGC \u30A2\u30ED\u30B1\u30FC\u30B7\u30E7\u30F3\u5897\u5206\u30FBEvent.current.type \u5225\u5185\u8A33\u304C\u53D6\u308C\u308B\u3002\u5BFE\u8C61\u306F "Full.Type.Name:MethodName" \u5F62\u5F0F\uFF08\u30CD\u30B9\u30C8\u578B\u306F + \u533A\u5207\u308A\uFF09\u3002\u540C\u540D\u30AA\u30FC\u30D0\u30FC\u30ED\u30FC\u30C9\u306F\u5168\u4EF6\u307E\u3068\u3081\u3066\u8A08\u6E2C\u3055\u308C\u308B\u3002\u6CE8\u610F: \u8D85\u9AD8\u983B\u5EA6\u30E1\u30BD\u30C3\u30C9\uFF08\u6570\u5343\u56DE/\u30D5\u30EC\u30FC\u30E0\uFF09\u306F\u30D1\u30C3\u30C1\u81EA\u4F53\u306E\u30AA\u30FC\u30D0\u30FC\u30D8\u30C3\u30C9\u3067\u5024\u304C\u6C5A\u308C\u308B\u305F\u3081\u3001\u7C97\u3044\u7C92\u5EA6\u306E\u30E1\u30BD\u30C3\u30C9\u3067\u6E2C\u308B\u3053\u3068\u3002',
       inputSchema: {
-        target: external_exports.string().describe('\u8A08\u6E2C\u5BFE\u8C61 "Full.Type.Name:MethodName"\uFF08\u4F8B: "COM3D2.SceneEditor.Plugin.HierarchyWindow:DrawContent"\uFF09'),
+        target: external_exports.string().describe('\u8A08\u6E2C\u5BFE\u8C61 "Full.Type.Name:MethodName"\uFF08\u4F8B: "GameMain:Update"\uFF09'),
         frames: external_exports.number().int().min(1).optional().describe("\u8A08\u6E2C\u3059\u308B\u30D5\u30EC\u30FC\u30E0\u6570\uFF08\u65E2\u5B9A 600\uFF09")
       }
     },
@@ -21473,17 +21465,26 @@ import { readFileSync as readFileSync2 } from "node:fs";
 import { join as join3 } from "node:path";
 
 // src/snippets.ts
-var LIST_MAIDS_CS = `
+var NOT_READY_LINE = "notReady";
+var LIST_CHARACTERS_CS = `
 var _sb = new System.Text.StringBuilder();
-var _mgr = GameMain.Instance.CharacterMgr;
-int _n = _mgr.GetStockMaidCount();
-for (int _i = 0; _i < _n; _i++) {
-    var _m = _mgr.GetStockMaid(_i);
-    if (_m == null) continue;
-    _sb.Append(_i).Append("|")
-       .Append(_m.status.fullNameJpStyle).Append("|")
-       .Append(_m.Visible ? "visible" : "hidden").Append("|")
-       .Append(_m.IsBusy ? "busy" : "idle").Append("\\n");
+var _mgr = GameMain.CharacterManager;
+var _list = _mgr == null ? null : _mgr.allCharaList;
+if (_list == null) {
+    _sb.Append("${NOT_READY_LINE}\\n");
+} else {
+    for (int _i = 0; _i < _list.Count; _i++) {
+        var _m = _list[_i];
+        if (_m == null) continue;
+        var _st = _m.status;
+        var _name = _st == null ? "" : ((_st.lastName ?? "") + " " + (_st.firstName ?? "")).Trim();
+        _name = _name.Replace("\\r", " ").Replace("\\n", " ");
+        _sb.Append(_i).Append("|")
+           .Append(_m.boMAN ? "man" : "maid").Append("|")
+           .Append(_m.Visible ? "visible" : "hidden").Append("|")
+           .Append(_m.IsBusy ? "busy" : "idle").Append("|")
+           .Append(_name).Append("\\n");
+    }
 }
 _sb.ToString()
 `.trim();
@@ -21491,7 +21492,8 @@ var SCENE_INFO_CS = `
 var _sb = new System.Text.StringBuilder();
 var _scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 _sb.Append("scene|").Append(_scene.name).Append("\\n");
-_sb.Append("sysDialog|").Append(GameMain.Instance.SysDlg != null && GameMain.Instance.SysDlg.IsDecided ? "decided" : "-").Append("\\n");
+var _dlg = GameMain.MessageDialogManager;
+_sb.Append("uiBlock|").Append(_dlg == null ? "-" : (_dlg.IsUIBlock ? "true" : "false")).Append("\\n");
 var _roots = _scene.GetRootGameObjects();
 _sb.Append("rootCount|").Append(_roots.Length).Append("\\n");
 foreach (var _go in _roots) _sb.Append("root|").Append(_go.name).Append("|").Append(_go.activeSelf ? "active" : "inactive").Append("\\n");
@@ -21534,18 +21536,22 @@ function registerGameTools(server2, bridge2, gameDirResolver2) {
     })
   );
   server2.registerTool(
-    "list_maids",
+    "list_characters",
     {
-      description: "\u30B9\u30C8\u30C3\u30AF\u4E2D\u306E\u30E1\u30A4\u30C9\u4E00\u89A7\u3092 JSON \u3067\u8FD4\u3059\uFF08index\u30FB\u540D\u524D\u30FBvisible\u30FBbusy\uFF09\u3002index \u306F\u4ED6\u306E\u30E1\u30A4\u30C9\u64CD\u4F5C\u3067\u5BFE\u8C61\u3092\u6307\u3059\u306E\u306B\u4F7F\u3046\u3002\u3053\u3053\u306B\u7121\u3044\u60C5\u5831\u304C\u8981\u308B\u3068\u304D\u306F eval_csharp \u3067\u6398\u308B\u3002"
+      description: "\u8AAD\u307F\u8FBC\u307E\u308C\u3066\u3044\u308B\u30AD\u30E3\u30E9\u30AF\u30BF\u30FC\uFF08\u30E1\u30A4\u30C9\u3068\u7537\u6027\uFF09\u306E\u4E00\u89A7\u3092 JSON \u3067\u8FD4\u3059\uFF08index\u30FBkind\u30FB\u540D\u524D\u30FBvisible\u30FBbusy\uFF09\u3002index \u306F GameMain.CharacterManager.allCharaList \u306E\u6DFB\u5B57\u3067\u3001eval_csharp \u3067\u5BFE\u8C61\u3092\u6307\u3059\u306E\u306B\u4F7F\u3046\u3002\u30BF\u30A4\u30C8\u30EB\u753B\u9762\u306A\u3069\u3067\u30DE\u30CD\u30FC\u30B8\u30E3\u30FC\u304C\u672A\u751F\u6210\u306A\u3089 ready: false\u3002\u3053\u3053\u306B\u7121\u3044\u60C5\u5831\u304C\u8981\u308B\u3068\u304D\u306F eval_csharp \u3067\u6398\u308B\u3002"
     },
     wrap(async () => {
-      const g = evalValueOrError(await bridge2.evalCs(LIST_MAIDS_CS));
+      const g = evalValueOrError(await bridge2.evalCs(LIST_CHARACTERS_CS));
       if ("error" in g) return g.error;
-      const maids = g.value.split("\n").filter((l) => l.trim().length > 0).map((l) => {
-        const [index, name, vis, busy] = l.split("|");
-        return { index: Number(index), name, visible: vis === "visible", busy: busy === "busy" };
+      const lines = g.value.split("\n").filter((l) => l.trim().length > 0);
+      if (lines.length === 1 && lines[0].trim() === NOT_READY_LINE) {
+        return textResult(JSON.stringify({ ready: false, characters: [] }, null, 2));
+      }
+      const characters = lines.map((l) => {
+        const [index, kind, vis, busy, ...nameParts] = l.split("|");
+        return { index: Number(index), kind, name: nameParts.join("|"), visible: vis === "visible", busy: busy === "busy" };
       });
-      return textResult(JSON.stringify({ maids }, null, 2));
+      return textResult(JSON.stringify({ ready: true, characters }, null, 2));
     })
   );
   server2.registerTool(
@@ -21585,409 +21591,21 @@ function registerGameTools(server2, bridge2, gameDirResolver2) {
   );
 }
 
-// src/csharp.ts
-function csharpString(value) {
-  return '@"' + value.replaceAll('"', '""') + '"';
-}
-function expression(body) {
-  return `(new System.Func<string>(() => {
-${body}
-}))()`;
-}
-
-// src/clothing.ts
-var clothingTargetSchema = external_exports.object({
-  // 上限を設けないと 1e21 のような値が指数表記のまま C# へ埋め込まれ、構文エラーになる。
-  maidIndex: external_exports.number().int().min(0).max(9999).describe("list_maids \u304C\u8FD4\u3059\u30B9\u30C8\u30C3\u30AF\u756A\u53F7"),
-  mpn: external_exports.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/).describe("\u88C5\u5099\u306E MPN \u540D"),
-  slot: external_exports.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/).describe("\u5BFE\u5FDC\u3059\u308B TBody \u30B9\u30ED\u30C3\u30C8\u540D")
-});
-var JSON_MAX_DEPTH = 12;
-var JSON_MAX_ITEMS = 1e4;
-var FILE_PROP_TYPE = 3;
-function hasEquipmentExpression(prop) {
-  return `(!System.String.IsNullOrEmpty(${prop}.strFileName) || !System.String.IsNullOrEmpty(${prop}.strTempFileName))`;
-}
-function isDirtyExpression(prop) {
-  return `${hasEquipmentExpression(prop)} && (${prop}.boDut || ${prop}.boTempDut)`;
-}
-function targetGuardCode(target) {
-  return `
-var mgr = GameMain.Instance.CharacterMgr;
-if (${target.maidIndex} >= mgr.GetStockMaidCount()) throw new System.Exception("\u30E1\u30A4\u30C9\u756A\u53F7\u304C\u7BC4\u56F2\u5916\u3067\u3059");
-var maid = mgr.GetStockMaid(${target.maidIndex});
-if (maid == null || maid.body0 == null) throw new System.Exception("\u5BFE\u8C61\u30E1\u30A4\u30C9\u306E\u30DC\u30C7\u30A3\u304C\u3042\u308A\u307E\u305B\u3093");
-if (!System.Enum.IsDefined(typeof(MPN), ${csharpString(target.mpn)})) throw new System.Exception("\u672A\u5B9A\u7FA9\u306E MPN \u3067\u3059");
-var mpn = (MPN)System.Enum.Parse(typeof(MPN), ${csharpString(target.mpn)});
-var prop = maid.GetProp(mpn);
-if (prop == null) throw new System.Exception("\u5BFE\u8C61\u306E\u88C5\u5099\u60C5\u5831\u304C\u3042\u308A\u307E\u305B\u3093");
-var slot = maid.body0.GetSlot(${csharpString(target.slot)});
-if (slot == null) throw new System.Exception("\u5BFE\u8C61\u30B9\u30ED\u30C3\u30C8\u304C\u3042\u308A\u307E\u305B\u3093");
-`;
-}
-function inspectClothingCode(target) {
-  return expression(targetGuardCode(target) + `
-var renderers = new System.Collections.Generic.List<object>();
-if (!maid.IsAllProcPropBusy && slot.obj != null) {
-  foreach (var renderer in slot.obj.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>(true)) {
-    var mesh = renderer.sharedMesh;
-    var materials = new System.Collections.Generic.List<object>();
-    foreach (var material in renderer.sharedMaterials) {
-      if (material == null) { materials.Add(null); continue; }
-      var textures = new System.Collections.Generic.Dictionary<string, object>();
-      foreach (var property in new string[] { "_MainTex", "_ToonRamp", "_ShadowRateToon" }) {
-        if (!material.HasProperty(property)) continue;
-        var texture = material.GetTexture(property);
-        textures[property] = texture == null ? null : new System.Collections.Generic.Dictionary<string, object> {
-          { "name", texture.name }, { "id", texture.GetInstanceID() }, { "width", texture.width }, { "height", texture.height }
-        };
-      }
-      materials.Add(new System.Collections.Generic.Dictionary<string, object> {
-        { "name", material.name }, { "shader", material.shader == null ? null : material.shader.name }, { "textures", textures }
-      });
-    }
-    var triangles = new System.Collections.Generic.List<object>();
-    if (mesh != null) for (int i = 0; i < mesh.subMeshCount; i++) triangles.Add(mesh.GetIndexCount(i) / 3);
-    renderers.Add(new System.Collections.Generic.Dictionary<string, object> {
-      { "rendererId", renderer.GetInstanceID() }, { "name", renderer.name },
-      { "meshId", mesh == null ? 0 : mesh.GetInstanceID() }, { "vertexCount", mesh == null ? 0 : mesh.vertexCount },
-      { "subMeshCount", mesh == null ? 0 : mesh.subMeshCount }, { "triangles", triangles }, { "materials", materials }
-    });
-  }
-}
-var equipment = new System.Collections.Generic.Dictionary<string, object>();
-var dirtyEquipment = new System.Collections.Generic.List<string>();
-foreach (MPN key in System.Enum.GetValues(typeof(MPN))) {
-  var other = maid.GetProp(key);
-  if (other != null && ${isDirtyExpression("other")}) dirtyEquipment.Add(key.ToString());
-  if (other != null && ${hasEquipmentExpression("other")}) equipment[key.ToString()] = new string[] { other.strFileName ?? "", other.strTempFileName ?? "" };
-}
-var result = new System.Collections.Generic.Dictionary<string, object> {
-  { "maidId", maid.GetInstanceID() }, { "name", maid.status.fullNameJpStyle }, { "visible", maid.Visible },
-  { "busy", maid.IsAllProcPropBusy }, { "menu", prop.strFileName ?? "" }, { "temporaryMenu", prop.strTempFileName ?? "" },
-  { "renderers", renderers }, { "equipment", equipment },
-  { "dirtyEquipment", dirtyEquipment }, { "slotMpn", slot.m_ParentMPN.ToString() }, { "model", slot.m_strModelFileName }, { "noScale", prop.bNoScale },
-  { "propType", prop.type }
-};
-return COM3D25.DevBridge.Serialize.JsonGraphWriter.Write(result, ${JSON_MAX_DEPTH}, ${JSON_MAX_ITEMS}, null);
-`);
-}
-function reloadClothingCode(target, maidId, activeMenu) {
-  return expression(targetGuardCode(target) + `
-if (maid.GetInstanceID() != ${maidId}) throw new System.Exception("\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F");
-if (!maid.Visible || maid.IsAllProcPropBusy) throw new System.Exception("\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u975E\u8868\u793A\u307E\u305F\u306F\u51E6\u7406\u4E2D\u3067\u3059");
-if (prop.type != ${FILE_PROP_TYPE}) throw new System.Exception("\u30D5\u30A1\u30A4\u30EB\u6307\u5B9A\u306E\u88C5\u5099\u3067\u306F\u3042\u308A\u307E\u305B\u3093");
-var active = System.String.IsNullOrEmpty(prop.strTempFileName) ? prop.strFileName : prop.strTempFileName;
-if (!System.String.Equals(active, ${csharpString(activeMenu)}, System.StringComparison.OrdinalIgnoreCase)) throw new System.Exception("\u88C5\u5099\u30E1\u30CB\u30E5\u30FC\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F");
-if (slot.m_ParentMPN != mpn) throw new System.Exception("MPN \u3068\u30B9\u30ED\u30C3\u30C8\u304C\u5BFE\u5FDC\u3057\u3066\u3044\u307E\u305B\u3093");
-foreach (MPN key in System.Enum.GetValues(typeof(MPN))) {
-  var other = maid.GetProp(key);
-  if (other != null && ${isDirtyExpression("other")}) throw new System.Exception("\u672A\u51E6\u7406\u306E\u88C5\u5099\u5909\u66F4\u304C\u3042\u308B\u305F\u3081\u4E2D\u6B62\u3057\u307E\u3057\u305F");
-}
-// \u88C5\u5099\u306E\u6307\u5B9A\u3057\u76F4\u3057\u306F\u884C\u308F\u306A\u3044\u3002menu \u540D\u30FBRID\u30FB\u30B9\u30B1\u30FC\u30EB\u8A2D\u5B9A\u3092\u66F8\u304D\u63DB\u3048\u305A\u3001
-// \u73FE\u5728\u6709\u52B9\u306A\u88C5\u5099\u3060\u3051\u3092\u518D\u51E6\u7406\u3059\u308B\uFF08\u30B2\u30FC\u30E0\u672C\u4F53\u306E ProcItem \u3068\u540C\u3058\u30D5\u30E9\u30B0\u3092\u9078\u3076\uFF09\u3002
-if (!System.String.IsNullOrEmpty(prop.strTempFileName)) prop.boTempDut = true; else prop.boDut = true;
-maid.AllProcPropSeqStart();
-return "started";
-`);
-}
-
-// src/menu-refs.ts
-function missingMenuReferenceCode(menuName) {
-  return expression(`
-// \u5B58\u5728\u78BA\u8A8D\u306F Mod \u5074\u3092\u5148\u306B\u898B\u308B\u3002\u5927\u6587\u5B57\u5C0F\u6587\u5B57\u306E\u9055\u3044\u3067\u53D6\u308A\u3053\u307C\u3055\u306A\u3044\u3088\u3046\u5C0F\u6587\u5B57\u3067\u3082\u78BA\u8A8D\u3059\u308B\u3002
-System.Func<string, bool> exists = (string name) => {
-  if (System.String.IsNullOrEmpty(name)) return false;
-  System.Func<string, bool> probe = (string n) =>
-    (GameUty.FileSystemMod != null && GameUty.FileSystemMod.IsExistentFile(n))
-    || (GameUty.FileSystem != null && GameUty.FileSystem.IsExistentFile(n));
-  return probe(name) || (name.ToLower() != name && probe(name.ToLower()));
-};
-var pending = new System.Collections.Generic.Stack<string>();
-var visited = new System.Collections.Generic.HashSet<string>();
-// \u8D77\u70B9\u3060\u3051\u306F\u547C\u3073\u51FA\u3057\u5143\u306E\u8868\u8A18\u306E\u307E\u307E\u7A4D\u3080\uFF08\u6B20\u843D\u6642\u306B\u305D\u306E\u540D\u524D\u3092\u305D\u306E\u307E\u307E\u8FD4\u3057\u3066\u4F1D\u3048\u308B\u305F\u3081\uFF09\u3002
-// \u5B50\u30E1\u30CB\u30E5\u30FC\u306F\u79FB\u690D\u5143\u3068\u540C\u3058\u304F\u5C0F\u6587\u5B57\u5316\u3057\u3066\u7A4D\u3080\u3002
-pending.Push(${csharpString(menuName)});
-while (pending.Count > 0) {
-  var current = pending.Pop();
-  // \u5FAA\u74B0\u53C2\u7167\u3084\u91CD\u8907\u53C2\u7167\u3067\u7121\u9650\u30EB\u30FC\u30D7\u3057\u306A\u3044\u3088\u3046\u3001\u78BA\u8A8D\u6E08\u307F\u306F\u8FBF\u308A\u76F4\u3055\u306A\u3044\u3002
-  if (!visited.Add(current)) continue;
-  if (!exists(current)) return current;
-  byte[] buffer;
-  using (var file = GameUty.FileOpen(current)) {
-    if (file == null || !file.IsValid()) return current;
-    buffer = file.ReadAll();
-  }
-  using (var reader = new System.IO.BinaryReader(new System.IO.MemoryStream(buffer), System.Text.Encoding.UTF8)) {
-    if (reader.ReadString() != "CM3D2_MENU") continue;
-    reader.ReadInt32();
-    reader.ReadString(); reader.ReadString(); reader.ReadString(); reader.ReadString();
-    reader.ReadInt32();
-    for (;;) {
-      byte count = reader.ReadByte();
-      if (count == 0) break;
-      // UTY.GetStringCom/GetStringList \u306F\u30B2\u30FC\u30E0\u672C\u6765\u306E menu \u30C6\u30AD\u30B9\u30C8\u884C\u3068\u540C\u3058 "..." \u533A\u5207\u308A\u3092
-      // \u524D\u63D0\u306B\u3059\u308B\u305F\u3081\u3001\u8AAD\u307F\u53D6\u3063\u305F\u5404\u30C8\u30FC\u30AF\u30F3\u3092\u518D\u5EA6\u30AF\u30A9\u30FC\u30C8\u3067\u56F2\u307F\u76F4\u3057\u3066\u304B\u3089\u6E21\u3059\u3002
-      var text = "";
-      for (int i = 0; i < (int)count; i++) text = text + '"' + reader.ReadString() + '"';
-      if (System.String.IsNullOrEmpty(text)) continue;
-      var command = UTY.GetStringCom(text);
-      var values = UTY.GetStringList(text);
-      if (command == "end") break;
-      if (command == "additem") {
-        if (values.Length > 1 && !System.String.IsNullOrEmpty(values[1]) && !exists(values[1])) return values[1];
-      } else if (command == "\u30A2\u30A4\u30C6\u30E0") {
-        // \u30BB\u30C3\u30C8\u7CFB\u30E1\u30CB\u30E5\u30FC\u306F\u5B50\u30E1\u30CB\u30E5\u30FC\u306E\u30E2\u30C7\u30EB\u3082\u8AAD\u307F\u8FBC\u307E\u308C\u308B\u305F\u3081\u518D\u5E30\u7684\u306B\u78BA\u8A8D\u3059\u308B\u3002
-        if (values.Length > 1 && !System.String.IsNullOrEmpty(values[1])) pending.Push(values[1].ToLower());
-      }
-    }
-  }
-}
-return "";
-`);
-}
-
-// src/tools/clothing.ts
-var snapshotSchema = external_exports.object({
-  maidId: external_exports.number().int(),
-  name: external_exports.string(),
-  visible: external_exports.boolean(),
-  busy: external_exports.boolean(),
-  menu: external_exports.string(),
-  temporaryMenu: external_exports.string(),
-  slotMpn: external_exports.string(),
-  noScale: external_exports.boolean(),
-  propType: external_exports.number().int(),
-  renderers: external_exports.array(external_exports.object({ meshId: external_exports.number(), vertexCount: external_exports.number(), subMeshCount: external_exports.number() }).passthrough()),
-  equipment: external_exports.record(external_exports.array(external_exports.string())),
-  dirtyEquipment: external_exports.array(external_exports.string())
-}).passthrough();
-function activeMenuOf(snapshot) {
-  return snapshot.temporaryMenu || snapshot.menu;
-}
-var reloadSchema = clothingTargetSchema.extend({
-  expectedMaidId: external_exports.number().int().describe("inspect_clothing \u3067\u78BA\u8A8D\u3057\u305F maidId"),
-  // 禁止文字は refresh_mod_files の files キーと揃える。
-  expectedMenu: external_exports.string().min(1).regex(/^[^/\\:\r\n\0]+\.menu$/i).describe("inspect_clothing \u3067\u78BA\u8A8D\u3057\u305F\u73FE\u5728\u6709\u52B9\u306Amenu\u540D\uFF08\u4E00\u6642\u88C5\u5099\u304C\u3042\u308C\u3070\u305D\u3061\u3089\uFF09\u3002\u88C5\u5099\u5909\u66F4\u306F\u884C\u308F\u306A\u3044"),
-  timeoutMs: external_exports.number().int().min(500).max(3e4).default(1e4).describe("\u8AAD\u307F\u8FBC\u307F\u5B8C\u4E86\u306E\u5F85\u6A5F\u4E0A\u9650")
-});
-var POLL_INTERVAL_MS = 100;
-var POLL_INTERVAL_MAX_MS = 1e3;
-async function ensureAlive(bridge2) {
-  const ping = await pingInfo(bridge2);
-  if (ping.mainThreadAlive !== true) throw new Error("\u30E1\u30A4\u30F3\u30B9\u30EC\u30C3\u30C9\u306E\u751F\u5B58\u3092\u78BA\u8A8D\u3067\u304D\u306A\u3044\u305F\u3081\u64CD\u4F5C\u3092\u4E2D\u6B62\u3057\u307E\u3057\u305F");
-}
-async function inspect(bridge2, target) {
-  const response = await bridge2.evalCs(inspectClothingCode(target));
-  if (!response.ok) throw new Error(`\u8863\u88C5\u306E\u72B6\u614B\u53D6\u5F97\u306B\u5931\u6557\u3057\u307E\u3057\u305F: ${response.error ?? "\u8A73\u7D30\u4E0D\u660E"}`);
-  const parsed = snapshotSchema.safeParse(typeof response.result === "string" ? JSON.parse(response.result) : response.result);
-  if (!parsed.success) throw new Error("\u8863\u88C5\u306E\u72B6\u614B\u5FDC\u7B54\u304C\u4E0D\u6B63\u3067\u3059");
-  return parsed.data;
-}
-function assertReloadable(before, input) {
-  if (before.maidId !== input.expectedMaidId) throw new Error("\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u4E00\u81F4\u3057\u307E\u305B\u3093");
-  if (!before.visible || before.busy) throw new Error("\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u975E\u8868\u793A\u307E\u305F\u306F\u51E6\u7406\u4E2D\u3067\u3059");
-  if (before.propType !== FILE_PROP_TYPE) throw new Error("\u30D5\u30A1\u30A4\u30EB\u6307\u5B9A\u306E\u88C5\u5099\u3067\u306F\u306A\u3044\u305F\u3081\u518D\u8AAD\u307F\u8FBC\u307F\u3067\u304D\u307E\u305B\u3093");
-  if (before.slotMpn !== input.mpn) throw new Error("MPN \u3068\u30B9\u30ED\u30C3\u30C8\u304C\u5BFE\u5FDC\u3057\u3066\u3044\u307E\u305B\u3093");
-  if (before.dirtyEquipment.length) throw new Error("\u672A\u51E6\u7406\u306E\u88C5\u5099\u5909\u66F4\u304C\u3042\u308B\u305F\u3081\u518D\u8AAD\u307F\u8FBC\u307F\u3067\u304D\u307E\u305B\u3093");
-  if (activeMenuOf(before).toLowerCase() !== input.expectedMenu.toLowerCase()) throw new Error("\u7740\u7528\u4E2D\u30E1\u30CB\u30E5\u30FC\u304C\u4E00\u81F4\u3057\u307E\u305B\u3093");
-}
-async function assertReferencesResolvable(bridge2, menuName) {
-  const response = await bridge2.evalCs(missingMenuReferenceCode(menuName));
-  if (!response.ok) throw new Error(`\u53C2\u7167\u5148\u30D5\u30A1\u30A4\u30EB\u306E\u78BA\u8A8D\u306B\u5931\u6557\u3057\u307E\u3057\u305F: ${response.error ?? "\u8A73\u7D30\u4E0D\u660E"}`);
-  const missing = String(response.result ?? "");
-  if (missing) throw new Error(`\u53C2\u7167\u5148\u30D5\u30A1\u30A4\u30EB\u304C\u898B\u3064\u304B\u308A\u307E\u305B\u3093: ${missing}\u3002refresh_mod_files \u3067\u5C0E\u5165\u5148\u3092\u767B\u9332\u3057\u305F\u304B\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044`);
-}
-async function waitForCompletion(bridge2, input, before) {
-  const deadline = Date.now() + input.timeoutMs;
-  let interval = POLL_INTERVAL_MS;
-  let after;
-  do {
-    await new Promise((resolve) => setTimeout(resolve, interval));
-    interval = Math.min(interval * 2, POLL_INTERVAL_MAX_MS);
-    await ensureAlive(bridge2);
-    after = await inspect(bridge2, input);
-    if (after.maidId !== before.maidId) throw new Error("\u5F85\u6A5F\u4E2D\u306B\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F");
-    if (!after.visible) throw new Error("\u5F85\u6A5F\u4E2D\u306B\u5BFE\u8C61\u30E1\u30A4\u30C9\u304C\u975E\u8868\u793A\u306B\u306A\u308A\u307E\u3057\u305F");
-    if (!after.busy && !after.dirtyEquipment.length) break;
-  } while (Date.now() < deadline);
-  if (after.busy || after.dirtyEquipment.length) throw new Error("\u5F85\u6A5F\u4E0A\u9650\u306B\u9054\u3057\u307E\u3057\u305F\u3002\u30ED\u30B0\u30FB\u30C0\u30A4\u30A2\u30ED\u30B0\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044");
-  return after;
-}
-function diffOtherEquipment(before, after, mpn) {
-  return [.../* @__PURE__ */ new Set([...Object.keys(before.equipment), ...Object.keys(after.equipment)])].filter((key) => key !== mpn && JSON.stringify(before.equipment[key]) !== JSON.stringify(after.equipment[key]));
-}
-function summarizeEquipment(equipment) {
-  const summary = {};
-  for (const [mpn, [menu = "", temporary = ""]] of Object.entries(equipment)) {
-    if (/_del\.menu$/i.test(menu) && !temporary) continue;
-    summary[mpn] = temporary ? `${menu}\uFF08\u4E00\u6642: ${temporary}\uFF09` : menu;
-  }
-  return summary;
-}
-function withoutEquipment(snapshot) {
-  const { equipment: _equipment, dirtyEquipment: _dirty, ...rest } = snapshot;
-  return rest;
-}
-function assertOnlyTargetReloaded(before, after, input) {
-  if (after.menu !== before.menu || after.temporaryMenu !== before.temporaryMenu || after.slotMpn !== input.mpn || after.noScale !== before.noScale) {
-    throw new Error("\u5F85\u6A5F\u4E2D\u306B\u5BFE\u8C61\u88C5\u5099\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F");
-  }
-  const equipmentChanged = diffOtherEquipment(before, after, input.mpn);
-  if (equipmentChanged.length) throw new Error(`\u5BFE\u8C61\u5916\u88C5\u5099\u304C\u5909\u66F4\u3055\u308C\u307E\u3057\u305F: ${equipmentChanged.join(", ")}`);
-  if (!after.renderers.length || after.renderers.some((r) => !r.meshId || r.vertexCount <= 0)) throw new Error("\u8AAD\u307F\u8FBC\u307F\u5F8C\u306E\u8863\u88C5Mesh\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093");
-  return equipmentChanged;
-}
-function registerClothingTools(server2, bridge2) {
-  let reloading = false;
-  server2.registerTool("inspect_clothing", {
-    description: "\u30B9\u30C8\u30C3\u30AF\u756A\u53F7\u30FBMPN\u30FBTBody\u30B9\u30ED\u30C3\u30C8\u3067\u8863\u88C5\u3092\u8ABF\u67FB\u3059\u308B\u3002\u30E1\u30A4\u30C9ID\u3001\u901A\u5E38\uFF0F\u4E00\u6642menu\u3001\u5168SkinnedMeshRenderer\u306EMesh\u30FB\u6750\u8CEA\u30FB\u30C6\u30AF\u30B9\u30C1\u30E3\u60C5\u5831\u3068\u88C5\u5099\u4E00\u89A7\uFF08MPN\u2192menu\u3002\u7A7A\u30B9\u30ED\u30C3\u30C8\u306F\u7701\u7565\uFF09\u3092\u8FD4\u3059\u3002\u30D5\u30A1\u30A4\u30EB\u30B3\u30D4\u30FC\u3084\u88C5\u5099\u5909\u66F4\u306F\u884C\u308F\u306A\u3044\u3002",
-    inputSchema: clothingTargetSchema.shape,
-    annotations: { readOnlyHint: true, openWorldHint: false }
-  }, wrap(async (args) => {
-    const target = clothingTargetSchema.parse(args);
-    await ensureAlive(bridge2);
-    const snapshot = await inspect(bridge2, target);
-    return textResult(JSON.stringify({ ...snapshot, equipment: summarizeEquipment(snapshot.equipment) }, null, 2));
-  }));
-  server2.registerTool("reload_clothing", {
-    description: "\u5C0E\u5165\u6E08\u307F\u306E\u8863\u88C5\u3092\u73FE\u5728\u6709\u52B9\u306Amenu\u306E\u307E\u307E\u518D\u8AAD\u307F\u8FBC\u307F\u3059\u308B\u3002\u5148\u306Binspect_clothing\u3067\u30E1\u30A4\u30C9ID\u30FBmenu\u30FBMPN\u30FB\u30B9\u30ED\u30C3\u30C8\u3092\u78BA\u8A8D\u3059\u308B\u3053\u3068\u3002\u975E\u8868\u793A\u30FBbusy\u30FB\u672A\u51E6\u7406\u306E\u88C5\u5099\u5909\u66F4\u304C\u3042\u308B\u9593\u306F\u62D2\u5426\u3002SetProp\u3092\u4F7F\u308F\u305AboDut\uFF0FboTempDut\u3092\u7ACB\u3066\u3066AllProcPropSeqStart\u3092\u56DE\u3059\u305F\u3081\u3001menu\u540D\u30FBRID\u30FB\u30B9\u30B1\u30FC\u30EB\u8A2D\u5B9A\u306F\u66F8\u304D\u63DB\u3048\u306A\u3044\u3002\u4E00\u6642\u88C5\u5099\u306F\u4E00\u6642\u88C5\u5099\u306E\u307E\u307E\u518D\u51E6\u7406\u3059\u308B\u3002\u958B\u59CB\u5F8C\u306F\u6709\u9650\u5F85\u6A5F\u3057\u3001\u5909\u66F4\u524D\u5F8C\u306EMesh\u7B49\u3068\u5BFE\u8C61\u5916\u88C5\u5099\u3092\u6BD4\u8F03\u3059\u308B\u3002\u30D5\u30A1\u30A4\u30EB\u5C0E\u5165\u30FBSceneEditor\u30E2\u30C7\u30EB\u30FB\u4FDD\u5B58\u30FB\u518D\u8D77\u52D5\u306B\u306F\u975E\u5BFE\u5FDC\u3002\u7D50\u679C\u3060\u3051\u3067\u5F62\u72B6\u3084\u8868\u793A\u306E\u5B8C\u5168\u4E00\u81F4\u3068\u306F\u305B\u305A\u3001screenshot\u3067\u78BA\u8A8D\u3059\u308B\u3002",
-    inputSchema: reloadSchema.shape,
-    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false }
-  }, wrap(async (args) => {
-    const input = reloadSchema.parse(args);
-    if (reloading) throw new Error("\u8863\u88C5\u306E\u518D\u8AAD\u307F\u8FBC\u307F\u304C\u65E2\u306B\u9032\u884C\u4E2D\u3067\u3059");
-    reloading = true;
-    let started = false;
-    try {
-      await ensureAlive(bridge2);
-      const before = await inspect(bridge2, input);
-      assertReloadable(before, input);
-      await assertReferencesResolvable(bridge2, activeMenuOf(before));
-      started = true;
-      const result = await bridge2.evalCs(reloadClothingCode(input, before.maidId, activeMenuOf(before)));
-      if (!result.ok) throw new Error(`\u518D\u8AAD\u307F\u8FBC\u307F\u8981\u6C42\u306B\u5931\u6557\u3057\u307E\u3057\u305F: ${result.error ?? "\u8A73\u7D30\u4E0D\u660E"}`);
-      if (result.result !== "started") throw new Error("\u518D\u8AAD\u307F\u8FBC\u307F\u958B\u59CB\u306E\u5FDC\u7B54\u304C\u4E0D\u6B63\u3067\u3059");
-      const after = await waitForCompletion(bridge2, input, before);
-      const equipmentChanged = assertOnlyTargetReloaded(before, after, input);
-      return textResult(JSON.stringify({
-        status: "completed",
-        normalLoadCompleted: true,
-        visualVerified: false,
-        geometryVerified: false,
-        meshIdsChanged: JSON.stringify(before.renderers.map((r) => r.meshId)) !== JSON.stringify(after.renderers.map((r) => r.meshId)),
-        before: withoutEquipment(before),
-        after: withoutEquipment(after),
-        equipmentChanged
-      }, null, 2));
-    } catch (error2) {
-      throw new Error(`${error2 instanceof Error ? error2.message : String(error2)}${started ? "\u3002\u518D\u8AAD\u307F\u8FBC\u307F\u8981\u6C42\u306F\u9001\u4FE1\u6E08\u307F\u3067\u3059\u3002\u81EA\u52D5\u518D\u8A66\u884C\u305B\u305A\u73FE\u5728\u306E\u72B6\u614B\u3092\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044" : ""}`);
-    } finally {
-      reloading = false;
-    }
-  }));
-}
-
-// src/tools/mod-files.ts
-import { createHash } from "node:crypto";
-import { readdir, readFile, realpath, stat } from "node:fs/promises";
-import { isAbsolute as isAbsolute2, join as join4, relative, sep } from "node:path";
-var schema = external_exports.object({
-  directory: external_exports.string().min(1).describe("\u5C0E\u5165\u6E08\u307F\u306E\u6B63\u898FMod\u30D5\u30A9\u30EB\u30C0\u30FC\u306E\u7D76\u5BFE\u30D1\u30B9\u3002\u4F5C\u696D\u30FB\u9000\u907F\u30D5\u30A9\u30EB\u30C0\u30FC\u306F\u7981\u6B62"),
-  files: external_exports.record(
-    external_exports.string().regex(/^[^/\\:\r\n\0]+\.(model|mate|menu|tex)$/i),
-    external_exports.string().regex(/^[a-f0-9]{64}$/i)
-  ).refine((files) => Object.keys(files).length > 0, "\u30D5\u30A1\u30A4\u30EB\u4E00\u89A7\u306F\u7A7A\u306B\u3067\u304D\u307E\u305B\u3093").describe("manifest \u306E files \u8F9E\u66F8\uFF08\u77ED\u3044\u30D5\u30A1\u30A4\u30EB\u540D\u2192\u51FA\u529BSHA-256\uFF09")
-});
-function isChild(root, path) {
-  const rel = relative(root, path);
-  return rel !== "" && rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute2(rel);
-}
-async function validateInstalledFiles(gameDir, directory, files) {
-  if (!isAbsolute2(directory)) throw new Error("\u5C0E\u5165\u5148\u306B\u306F\u7D76\u5BFE\u30D1\u30B9\u3092\u6307\u5B9A\u3057\u3066\u304F\u3060\u3055\u3044");
-  const modRoot = await realpath(join4(gameDir, "Mod"));
-  const resolved = await realpath(directory);
-  if (!isChild(modRoot, resolved) || !(await stat(resolved)).isDirectory()) throw new Error("\u5C0E\u5165\u5148\u306F\u30B2\u30FC\u30E0\u306EMod\u914D\u4E0B\u306E\u30D5\u30A9\u30EB\u30C0\u30FC\u306B\u9650\u308A\u307E\u3059");
-  const names = Object.keys(files);
-  if (new Set(names.map((name) => name.toLowerCase())).size !== names.length) throw new Error("\u5927\u6587\u5B57\u5C0F\u6587\u5B57\u3060\u3051\u7570\u306A\u308B\u30D5\u30A1\u30A4\u30EB\u540D\u304C\u91CD\u8907\u3057\u3066\u3044\u307E\u3059");
-  for (const [name, expected] of Object.entries(files)) {
-    const path = await realpath(join4(resolved, name));
-    if (!isChild(resolved, path) || !(await stat(path)).isFile()) throw new Error(`\u8A31\u53EF\u3055\u308C\u305F\u5C0E\u5165\u5148\u306E\u30D5\u30A1\u30A4\u30EB\u3067\u306F\u3042\u308A\u307E\u305B\u3093: ${name}`);
-    const actual = createHash("sha256").update(await readFile(path)).digest("hex");
-    if (actual !== expected.toLowerCase()) throw new Error(`\u5C0E\u5165\u6E08\u307F\u30D5\u30A1\u30A4\u30EB\u306ESHA-256\u304C\u4E00\u81F4\u3057\u307E\u305B\u3093: ${name}`);
-  }
-  return resolved;
-}
-async function assertNoDuplicateMenu(gameDir, names) {
-  const menus = names.filter((name) => name.toLowerCase().endsWith(".menu")).map((name) => name.toLowerCase());
-  if (!menus.length) return;
-  const counts = new Map(menus.map((name) => [name, 0]));
-  const stack = [await realpath(join4(gameDir, "Mod"))];
-  while (stack.length) {
-    const directory = stack.pop();
-    for (const entry of await readdir(directory, { withFileTypes: true })) {
-      if (entry.isDirectory()) {
-        stack.push(join4(directory, entry.name));
-        continue;
-      }
-      const found = counts.get(entry.name.toLowerCase());
-      if (found !== void 0) counts.set(entry.name.toLowerCase(), found + 1);
-    }
-  }
-  const duplicated = [...counts].filter(([, count]) => count > 1).map(([name]) => name);
-  if (duplicated.length) {
-    throw new Error(`\u540C\u540D\u306Emenu\u304C\u8907\u6570\u306EMOD\u30D5\u30A9\u30EB\u30C0\u30FC\u306B\u3042\u308A\u307E\u3059\u3002\u91CD\u8907\u3092\u89E3\u6D88\u3057\u3066\u304F\u3060\u3055\u3044: ${duplicated.join(", ")}`);
-  }
-}
-function refreshModFilesCode(directory, names) {
-  return expression(`
-var fs = GameUty.FileSystemMod as FileSystemWindows;
-if (fs == null) throw new System.Exception("FileSystemWindows \u3067\u306F\u306A\u3044\u305F\u3081\u767B\u9332\u3067\u304D\u307E\u305B\u3093");
-fs.AddFolder(${csharpString(directory)});
-fs.AddAutoPathForAllFolder(false);
-fs.existedCache.Clear();
-foreach (var name in new string[] { ${names.map(csharpString).join(", ")} }) {
-  if (!fs.IsExistentFile(name)) throw new System.Exception("\u30B2\u30FC\u30E0\u304C\u30D5\u30A1\u30A4\u30EB\u3092\u8A8D\u8B58\u3057\u3066\u3044\u307E\u305B\u3093: " + name);
-}
-return "registered";
-`);
-}
-function registerModFileTools(server2, bridge2) {
-  server2.registerTool("refresh_mod_files", {
-    description: "\u5C0E\u5165\u6E08\u307Fmodel/mate/menu/tex\u306ESHA-256\u3092manifest\u3068\u7167\u5408\u3057\u3001\u30B2\u30FC\u30E0\u306EMod\u691C\u7D22\u4E00\u89A7\u3092\u66F4\u65B0\u3059\u308B\u3002\u65B0\u898F\u6750\u8CEA\u7B49\u306E\u8FFD\u52A0\u5F8C\u3001reload_clothing\u306E\u524D\u306B\u4F7F\u3046\u3002ping\u306EgameDir\u914D\u4E0B\u306EMod\u306E\u307F\u8A31\u53EF\u3002\u65E2\u5B58\u30D5\u30A1\u30A4\u30EB\u306E\u4E0A\u66F8\u304D\u66F4\u65B0\u306F\u3044\u3064\u3067\u3082\u53CD\u6620\u3055\u308C\u308B\u304C\u3001\u540C\u3058\u30D5\u30A9\u30EB\u30C0\u30FC\u3078\u65B0\u3057\u304F\u8FFD\u52A0\u3057\u305F\u30D5\u30A1\u30A4\u30EB\u306F\u305D\u306E\u30D5\u30A9\u30EB\u30C0\u30FC\u306E\u521D\u56DE\u767B\u9332\u6642\u3057\u304B\u691C\u7D22\u5BFE\u8C61\u3078\u5165\u3089\u306A\u3044\uFF08\u30B2\u30FC\u30E0\u672C\u4F53\u304C\u767B\u9332\u6E08\u307F\u30D5\u30A9\u30EB\u30C0\u30FC\u3092\u518D\u8D70\u67FB\u3057\u306A\u3044\u305F\u3081\uFF09\u3002\u540C\u4E00\u30BB\u30C3\u30B7\u30E7\u30F3\u30672\u56DE\u76EE\u4EE5\u964D\u306B\u8FFD\u52A0\u3057\u305F\u30D5\u30A1\u30A4\u30EB\u306F\u30B2\u30FC\u30E0\u518D\u8D77\u52D5\u304C\u5FC5\u8981\u3067\u3001\u305D\u306E\u5834\u5408\u306F\u8A8D\u8B58\u78BA\u8A8D\u3067\u5931\u6557\u3059\u308B\u3002Mod\u914D\u4E0B\u306B\u540C\u540Dmenu\u304C\u8907\u6570\u3042\u308B\u5834\u5408\u306F\u691C\u7D22\u9806\u3092\u5909\u3048\u306A\u3044\u3088\u3046\u4E2D\u6B62\u3059\u308B\u3002\u30D5\u30A1\u30A4\u30EB\u30B3\u30D4\u30FC\u30FB\u6A29\u9650\u6607\u683C\u30FB\u30D0\u30C3\u30AF\u30A2\u30C3\u30D7\u30FB\u8868\u793A\u78BA\u8A8D\u306F\u884C\u308F\u306A\u3044\u3002\u6A29\u9650\u5916\u306E\u5C0E\u5165\u306F\u8A31\u53EF\u3055\u308C\u305F\u30B7\u30A7\u30EB\u3067\u5148\u306B\u884C\u3044\u3001\u3053\u306E\u30C4\u30FC\u30EB\u3067\u5236\u7D04\u3092\u56DE\u907F\u3057\u306A\u3044\u3002",
-    inputSchema: schema.shape,
-    annotations: { readOnlyHint: false, destructiveHint: true, openWorldHint: false }
-  }, wrap(async (args) => {
-    const input = schema.parse(args);
-    const ping = await pingInfo(bridge2);
-    if (ping.mainThreadAlive !== true || typeof ping.gameDir !== "string" || !isAbsolute2(ping.gameDir)) throw new Error("\u30B2\u30FC\u30E0\u306E\u5C0E\u5165\u5148\u3068\u30E1\u30A4\u30F3\u30B9\u30EC\u30C3\u30C9\u306E\u751F\u5B58\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093");
-    const directory = await validateInstalledFiles(ping.gameDir, input.directory, input.files);
-    await assertNoDuplicateMenu(ping.gameDir, Object.keys(input.files));
-    const current = await pingInfo(bridge2);
-    if (current.mainThreadAlive !== true || current.gameDir !== ping.gameDir) throw new Error("\u691C\u67FB\u4E2D\u306B\u30B2\u30FC\u30E0\u306E\u72B6\u614B\u304C\u5909\u308F\u308A\u307E\u3057\u305F");
-    const result = await bridge2.evalCs(refreshModFilesCode(directory, Object.keys(input.files)));
-    if (!result.ok || result.result !== "registered") throw new Error(`\u30D5\u30A1\u30A4\u30EB\u691C\u7D22\u4E00\u89A7\u306E\u66F4\u65B0\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093: ${result.error ?? "\u5FDC\u7B54\u4E0D\u6B63"}\u3002\u767B\u9332\u306F\u4E00\u90E8\u5B9F\u884C\u3055\u308C\u305F\u53EF\u80FD\u6027\u304C\u3042\u308A\u307E\u3059`);
-    return textResult(JSON.stringify({ status: "registered", directory, files: input.files, copied: false, normalLoadCompleted: false, visualVerified: false }, null, 2));
-  }));
-}
-
 // src/index.ts
-var INSTRUCTIONS = `\u7A3C\u50CD\u4E2D\u306E COM3D2.5\uFF08Unity/BepInEx\uFF09\u3078 C# REPL \u3092\u901A\u3059 dev \u5C02\u7528\u30D6\u30EA\u30C3\u30B8\u3002\u30B2\u30FC\u30E0\u3092\u518D\u8D77\u52D5\u305B\u305A\u306B\u72B6\u614B\u3092\u8ABF\u3079\u308B\u30FB\u753B\u9762\u3092\u64AE\u308B\u30FB\u5024\u3092\u6BCE\u30D5\u30EC\u30FC\u30E0\u76E3\u8996\u3067\u304D\u308B\u3002
+var INSTRUCTIONS = `\u7A3C\u50CD\u4E2D\u306E CRC 3D 3\uFF08Unity/BepInEx\uFF09\u3078 C# REPL \u3092\u901A\u3059 dev \u5C02\u7528\u30D6\u30EA\u30C3\u30B8\u3002\u30B2\u30FC\u30E0\u3092\u518D\u8D77\u52D5\u305B\u305A\u306B\u72B6\u614B\u3092\u8ABF\u3079\u308B\u30FB\u753B\u9762\u3092\u64AE\u308B\u30FB\u5024\u3092\u6BCE\u30D5\u30EC\u30FC\u30E0\u76E3\u8996\u3067\u304D\u308B\u3002
 
 \u5178\u578B\u7684\u306A\u9032\u3081\u65B9:
 1. ping \u3067\u6B7B\u6D3B\u78BA\u8A8D\u3059\u308B
-2. scene_info / list_maids \u3067\u4ECA\u306E\u72B6\u614B\u306E\u5F53\u305F\u308A\u3092\u3064\u3051\u308B
+2. scene_info / list_characters \u3067\u4ECA\u306E\u72B6\u614B\u306E\u5F53\u305F\u308A\u3092\u3064\u3051\u308B
 3. eval_csharp \u3067\u5B9F\u969B\u306E\u30E1\u30F3\u30D0\u30FC\u540D\u3092\u63A2\u7D22\u3059\u308B\u3002\u30B2\u30FC\u30E0\u306E\u30D0\u30FC\u30B8\u30E7\u30F3\u5DEE\u3067 API \u540D\u304C\u305A\u308C\u308B\u305F\u3081\u3001\u63A8\u6E2C\u305B\u305A\u5B9F\u7269\u3092\u78BA\u8A8D\u3059\u308B\u3053\u3068
 
 \u5168\u30C4\u30FC\u30EB\u5171\u901A\u306E\u6CE8\u610F:
 - \u30B2\u30FC\u30E0\u5074\u30A2\u30BB\u30F3\u30D6\u30EA\u306E\u540C\u540D\u8B58\u5225\u5B50\u3092 REPL \u306E\u540D\u524D\u89E3\u6C7A\u304C\u578B\u3088\u308A\u5148\u306B\u62FE\u3046\u305F\u3081\u3001Unity \u578B\u306F\u5B8C\u5168\u4FEE\u98FE\u540D\u3067\u66F8\u304F\u3053\u3068\u3002UnityEngine.Time.frameCount \u306F\u52D5\u304F\u304C\u3001Time.frameCount \u3068\u77ED\u7E2E\u3059\u308B\u3068 null \u3084 "CS0023 ... method group" \u306B\u306A\u308B
 - \u30B2\u30FC\u30E0\u304C\u8D77\u52D5\u3057\u3066\u3044\u306A\u3044\u3068\u4F7F\u3048\u308B\u306E\u306F tail_log \u3060\u3051\u3002\u30AF\u30E9\u30C3\u30B7\u30E5\u8ABF\u67FB\u306F\u3053\u3053\u304B\u3089\u59CB\u3081\u308B`;
 var config2 = loadConfig();
-var server = new McpServer({ name: "com3d25-devbridge", version: SERVER_VERSION }, { instructions: INSTRUCTIONS });
+var server = new McpServer({ name: "crc3d3-devbridge", version: SERVER_VERSION }, { instructions: INSTRUCTIONS });
 var bridge = new BridgeClient(config2.bridgeUrl);
 var gameDirResolver = new GameDirResolver(bridge, config2.gameDirCacheFile, config2.gameDirOverride);
 registerBasicTools(server, bridge, config2);
 registerGameTools(server, bridge, gameDirResolver);
-registerClothingTools(server, bridge);
-registerModFileTools(server, bridge);
 await server.connect(new StdioServerTransport());

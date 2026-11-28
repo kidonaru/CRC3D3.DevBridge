@@ -8,27 +8,60 @@ import { collectTools } from "./helpers.js";
 
 /** 固定パスを返すリゾルバのスタブ。 */
 const resolverOf = (dir: string) => ({ resolve: vi.fn().mockResolvedValue(dir) }) as unknown as GameDirResolver;
-const RESOLVER = resolverOf("W:\\COM3D2_5");
+const RESOLVER = resolverOf("D:\\CRC 3D 3");
 
 describe("game tools", () => {
-  it("list_maids は行指向テキストを構造化して返す", async () => {
+  /** list_characters を eval 応答 result で呼び、JSON を返す。 */
+  async function listCharacters(result: string) {
     const { server, tools } = collectTools();
-    const bridge = { evalCs: vi.fn().mockResolvedValue({ ok: true, result: "0|前野 うい|visible|idle\n1|双葉 舞|hidden|busy\n" }) };
+    const bridge = { evalCs: vi.fn().mockResolvedValue({ ok: true, result }) };
     registerGameTools(server, bridge as never, RESOLVER);
-    const res = await tools.get("list_maids")!({});
-    const parsed = JSON.parse(res.content[0].text!);
-    expect(parsed.maids).toHaveLength(2);
-    expect(parsed.maids[0]).toEqual({ index: 0, name: "前野 うい", visible: true, busy: false });
-    expect(parsed.maids[1]).toEqual({ index: 1, name: "双葉 舞", visible: false, busy: true });
+    const res = await tools.get("list_characters")!({});
+    return JSON.parse(res.content[0].text!);
+  }
+
+  it("list_characters はメイドと男性を種別つきで構造化する", async () => {
+    const parsed = await listCharacters("0|maid|visible|idle|前野 うい\n1|man|hidden|busy|主人公\n");
+    expect(parsed).toEqual({
+      ready: true,
+      characters: [
+        { index: 0, kind: "maid", name: "前野 うい", visible: true, busy: false },
+        { index: 1, kind: "man", name: "主人公", visible: false, busy: true },
+      ],
+    });
   });
 
-  it("list_maids は eval エラーを isError で返す", async () => {
+  it("list_characters は飛んだ添字を詰めずに返す（null 要素を飛ばしても元の添字を保つ）", async () => {
+    const parsed = await listCharacters("0|maid|visible|idle|A\n3|maid|visible|idle|B\n");
+    expect(parsed.characters.map((c: { index: number }) => c.index)).toEqual([0, 3]);
+  });
+
+  it("list_characters は名前に含まれる | を名前の一部として扱う", async () => {
+    const parsed = await listCharacters("2|maid|visible|idle|a|b|c\n");
+    expect(parsed.characters[0].name).toBe("a|b|c");
+  });
+
+  it("list_characters は空のとき ready: true の空配列を返す", async () => {
+    expect(await listCharacters("")).toEqual({ ready: true, characters: [] });
+  });
+
+  it("list_characters はゲーム側が未準備なら ready: false を返す", async () => {
+    expect(await listCharacters("notReady\n")).toEqual({ ready: false, characters: [] });
+  });
+
+  it("list_characters は eval エラーを isError で返す", async () => {
     const { server, tools } = collectTools();
     const bridge = { evalCs: vi.fn().mockResolvedValue({ ok: false, error: "CS0103: ..." }) };
     registerGameTools(server, bridge as never, RESOLVER);
-    const res = await tools.get("list_maids")!({});
+    const res = await tools.get("list_characters")!({});
     expect(res.isError).toBe(true);
     expect(res.content[0].text).toContain("CS0103");
+  });
+
+  it("list_maids（COM3D2.5 版の名前）は登録しない", () => {
+    const { server, tools } = collectTools();
+    registerGameTools(server, {} as never, RESOLVER);
+    expect(tools.has("list_maids")).toBe(false);
   });
 
   it("scene_info は eval の戻り値をそのまま返す", async () => {

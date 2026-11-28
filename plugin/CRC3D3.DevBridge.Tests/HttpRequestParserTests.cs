@@ -1,7 +1,7 @@
-using COM3D25.DevBridge.Http;
+using CRC3D3.DevBridge.Http;
 using Xunit;
 
-namespace COM3D25.DevBridge.Tests
+namespace CRC3D3.DevBridge.Tests
 {
     public class HttpRequestParserTests
     {

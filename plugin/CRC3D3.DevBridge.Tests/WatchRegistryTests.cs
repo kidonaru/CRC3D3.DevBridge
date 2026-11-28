@@ -1,5 +1,5 @@
 using System;
-using COM3D25.DevBridge.Watch;
+using CRC3D3.DevBridge.Watch;
 using Xunit;
 
 public class WatchRegistryTests

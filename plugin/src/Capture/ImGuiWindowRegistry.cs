@@ -4,7 +4,7 @@ using System.Text;
 using HarmonyLib;
 using UnityEngine;
 
-namespace COM3D25.DevBridge.Capture
+namespace CRC3D3.DevBridge.Capture
 {
     /// <summary>
     /// IMGUI（OnGUI）ウィンドウの台帳。Unity は GUI.Window の矩形を公開しないため、
@@ -31,14 +31,14 @@ namespace COM3D25.DevBridge.Capture
         public static void Install()
         {
             if (_harmony != null) return;
-            _harmony = new Harmony("com3d25.devbridge.imgui");
+            _harmony = new Harmony("crc3d3.devbridge.imgui");
             var postfix = new HarmonyMethod(typeof(ImGuiWindowRegistry), nameof(DoWindowPostfix));
             foreach (var name in new[] { "DoWindow", "DoModalWindow" })
             {
                 var m = AccessTools.Method(typeof(GUI), name);
                 if (m == null)
                 {
-                    Plugin.Log?.LogWarning($"COM3D25.DevBridge: GUI.{name} が見つからず IMGUI ウィンドウ追跡をスキップしました");
+                    Plugin.Log?.LogWarning($"CRC3D3.DevBridge: GUI.{name} が見つからず IMGUI ウィンドウ追跡をスキップしました");
                     continue;
                 }
                 _harmony.Patch(m, postfix: postfix);
@@ -129,7 +129,7 @@ namespace COM3D25.DevBridge.Capture
                 return false;
             }
             if (hits.Count > 1)
-                Plugin.Log?.LogWarning($"COM3D25.DevBridge /capture: imgui ウィンドウが {hits.Count} 件一致。最初の 1 件を使用（id={hits[0].Id} title={hits[0].Title}）");
+                Plugin.Log?.LogWarning($"CRC3D3.DevBridge /capture: imgui ウィンドウが {hits.Count} 件一致。最初の 1 件を使用（id={hits[0].Id} title={hits[0].Title}）");
             found = hits[0];
             return true;
         }

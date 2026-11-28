@@ -1,4 +1,4 @@
-using COM3D25.DevBridge.Http;
+using CRC3D3.DevBridge.Http;
 using Xunit;
 
 public class QueryStringTests

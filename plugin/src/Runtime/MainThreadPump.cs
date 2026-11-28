@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Concurrent;
-using COM3D25.DevBridge.Eval;
-using COM3D25.DevBridge.Profile;
-using COM3D25.DevBridge.Watch;
+using CRC3D3.DevBridge.Eval;
+using CRC3D3.DevBridge.Profile;
+using CRC3D3.DevBridge.Watch;
 using UnityEngine;
 
-namespace COM3D25.DevBridge.Runtime
+namespace CRC3D3.DevBridge.Runtime
 {
     /// <summary>
     /// メインスレッドで eval を実行する pump。HTTP スレッドが Enqueue した EvalRequest を

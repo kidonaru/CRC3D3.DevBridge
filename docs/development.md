@@ -1,16 +1,16 @@
 # 開発者向け情報
 
-COM3D25.DevBridge をソースから触る人向けの手順。使うだけなら [README](../README.md) で足ります。
+CRC3D3.DevBridge をソースから触る人向けの手順。使うだけなら [README](../README.md) で足ります。
 
 ## 構成
 
 | 層 | 実体 | 役割 |
 |---|---|---|
-| BepInEx プラグイン | `plugin/`（C#, netstandard2.1） | ゲーム内に HTTP REPL を公開（既定 `127.0.0.1:24574`。ポートは BepInEx の cfg で変更可） |
+| BepInEx プラグイン | `plugin/`（C#, netstandard2.1） | ゲーム内に HTTP REPL を公開（既定 `127.0.0.1:24575`。ポートは BepInEx の cfg で変更可） |
 | MCP サーバー | リポジトリ直下（TypeScript, stdio） | Claude Code / Codex のツール呼び出しを HTTP ブリッジへ中継 |
 | 配布用プラグイン | `agent-plugin/` | Claude Code / Codex のプラグイン。MCP サーバーのバンドルと同梱スキル |
 
-リポジトリのルートが npm パッケージ（`com3d25-devbridge-mcp`）で、C# プラグインは `plugin/` 配下にまとまっています。
+リポジトリのルートが npm パッケージ（`crc3d3-devbridge-mcp`）で、C# プラグインは `plugin/` 配下にまとまっています。
 
 配布用プラグインまわりのファイル:
 
@@ -34,7 +34,7 @@ cp .env.example .env   # GAME_DIR を自分のインストール先に書き換�
 ```
 
 ```ini
-GAME_DIR=W:\COM3D2_5
+GAME_DIR=D:\CRC 3D 3
 ```
 
 `GAME_DIR` が未設定、または指すディレクトリが存在しない場合、
@@ -47,21 +47,23 @@ GAME_DIR=W:\COM3D2_5
 npm run plugin:build
 ```
 
-Debug ビルドしたうえで `<GameDir>\BepInEx\plugins\COM3D25.DevBridge\` へ
-`COM3D25.DevBridge.dll` と `Mono.CSharp.dll` を配備します。
+Debug ビルドしたうえで `<GameDir>\BepInEx\plugins\CRC3D3.DevBridge\` へ
+`CRC3D3.DevBridge.dll` と `Mono.CSharp.dll` を配備します。
 配備先の DLL はゲーム起動中ロックされるため、**ゲームを終了してから**実行してください。
 
 BepInEx 6 向けにビルドする場合は csproj を直接叩きます。
 この経路は `.env` を読まないので `GameDir` を明示します:
 
 ```bash
-dotnet build plugin/COM3D25.DevBridge.csproj -p:BepInExVersion=6 -p:GameDir=W:\COM3D2_5
+dotnet build plugin/CRC3D3.DevBridge.csproj -p:BepInExVersion=6 -p:GameDir="D:\CRC 3D 3"
 ```
+
+BepInEx.cfg の `[Chainloader] HideManagerGameObject = true` が前提です（README のインストール手順を参照）。
 
 ゲームを起動し、`<GameDir>\BepInEx\LogOutput.log` に次の行が出れば成功です:
 
 ```
-COM3D25.DevBridge listening on http://127.0.0.1:24574/ (/ping, /eval, /reset, /capture, /imgui_windows, /dump, /watch, /profile)
+CRC3D3.DevBridge listening on http://127.0.0.1:24575/ (/ping, /eval, /reset, /capture, /imgui_windows, /dump, /watch, /profile)
 ```
 
 ## MCP サーバーの開発セットアップ
@@ -72,17 +74,17 @@ npm install && npm run build
 
 リポジトリ直下の `.mcp.json`（Claude Code）と `.codex/config.toml`（Codex）に
 ローカルビルド（`dist/index.js`）を指す設定があるため、このリポジトリを開けば
-`com3d25-devbridge` サーバーとして読み込まれます。
+`crc3d3-devbridge` サーバーとして読み込まれます。
 
 MCP サーバーは次の環境変数を読みます（いずれも省略可）:
 
 | 変数 | 既定 | 用途 |
 |---|---|---|
-| `BRIDGE_URL` | `http://127.0.0.1:24574` | 接続先のブリッジ |
+| `BRIDGE_URL` | `http://127.0.0.1:24575` | 接続先のブリッジ。COM3D2.5 版と同じ変数名なので、COM3D2.5 版向けに環境へ設定していると CRC 版もそちらへつながる（README の「COM3D2.5 版と併用するとき」） |
 | `GAME_DIR` | なし | ゲームのインストール先。通常はブリッジの `/ping` から自動解決するので不要 |
-| `COM3D25_DEVBRIDGE_DATA_DIR` | パッケージのルート | スクリーンショットとゲームパスのキャッシュの保存先（絶対パスのみ有効） |
+| `CRC3D3_DEVBRIDGE_DATA_DIR` | パッケージのルート | スクリーンショットとゲームパスのキャッシュの保存先（絶対パスのみ有効） |
 
-Claude Code のプラグインは `COM3D25_DEVBRIDGE_DATA_DIR` に `${CLAUDE_PLUGIN_DATA}` を渡します。
+Claude Code のプラグインは `CRC3D3_DEVBRIDGE_DATA_DIR` に `${CLAUDE_PLUGIN_DATA}` を渡します。
 
 プラグイン経由の動作は、このリポジトリのローカルパスをマーケットプレイスとして登録すると push せずに確認できます。
 Claude Code は既存の user スコープ登録を壊さないよう local スコープで入れます。
@@ -90,26 +92,28 @@ Claude Code は既存の user スコープ登録を壊さないよう local ス�
 ```bash
 npm run bundle   # 手元のコードをバンドルへ反映する
 claude plugin marketplace add ./ --scope local
-claude plugin install com3d25-devbridge@com3d25-devbridge --scope local
-claude mcp list   # plugin:com3d25-devbridge:com3d25-devbridge が Connected になる
+claude plugin install crc3d3-devbridge@crc3d3-devbridge --scope local
+claude mcp list   # plugin:crc3d3-devbridge:crc3d3-devbridge が Connected になる
 
 # 後片付け
-claude plugin uninstall com3d25-devbridge@com3d25-devbridge --scope local
-claude plugin marketplace remove com3d25-devbridge
+claude plugin uninstall crc3d3-devbridge@crc3d3-devbridge --scope local
+claude plugin marketplace remove crc3d3-devbridge
 ```
 
-Codex は `codex plugin marketplace add <リポジトリの絶対パス>` → `codex plugin add com3d25-devbridge@com3d25-devbridge` で入ります。
-ただし `[mcp_servers.com3d25-devbridge]`（user 設定や このリポジトリの `.codex/config.toml`）があるとそちらが優先されます。
+Codex は `codex plugin marketplace add <リポジトリの絶対パス>` → `codex plugin add crc3d3-devbridge@crc3d3-devbridge` で入ります。
+ただし `[mcp_servers.crc3d3-devbridge]`（user 設定や このリポジトリの `.codex/config.toml`）があるとそちらが優先されます。
 プラグインの MCP を確かめるには、一時ディレクトリを `CODEX_HOME` に指定して隔離した環境で試してください。
 
 ## テスト
 
 ```bash
 npm test                                           # MCP サーバー（TypeScript）
-cd plugin && dotnet test COM3D25.DevBridge.Tests   # C# 側の純関数テスト
+cd plugin && dotnet test CRC3D3.DevBridge.Tests   # C# 側の純関数テスト
 ```
 
 ## リリース手順
+
+> 移植元（COM3D25.DevBridge）の `v1.x` タグはこのリポジトリへ push していません。ローカルにタグが残っていると `plugin:release` が「tag だけあって Release が無い」と誤判定するので、最初のリリース前に `git tag -l` で確かめ、移植元のタグは `git tag -d` で消してください。
 
 バージョンは csproj の `<Version>` を基準に、MCP サーバー（`package.json`）と配布用プラグイン（`plugin.json`）を常に同じ値に揃えます。
 
@@ -133,7 +137,7 @@ npm run plugin:release               # tag push → GitHub Release まで
   - ビルド前にバンドルを再生成し、コミット済みのものと一致しなければ停止します
   - `--dry-run` でもバンドルを再生成するため、古いバンドルはこの時点で書き換わります
 - zip の構成は次のとおりで、これ以外は入れません。
-  - `BepInEx/plugins/COM3D25.DevBridge/` に `COM3D25.DevBridge.dll` と `Mono.CSharp.dll`（ゲームフォルダ直下へそのままコピーできる階層）
+  - `BepInEx/plugins/CRC3D3.DevBridge/` に `CRC3D3.DevBridge.dll` と `Mono.CSharp.dll`（ゲームフォルダ直下へそのままコピーできる階層）
   - ルートに `README.md` / `LICENSE` / `THIRD-PARTY-NOTICES.md`
 
   ゲーム由来 DLL（`Assembly-CSharp.dll` 等）は再配布不可のため決して含めません。
@@ -149,8 +153,8 @@ CI ではプラグインをビルドしません。csproj がゲーム本体の 
 
 ## `src/snippets.ts` の運用
 
-高水準ツール（`list_maids` / `scene_info` など）のゲーム側ロジックは
-`src/snippets.ts` の C# テンプレートに置いてあります（衣装系ツールは `src/clothing.ts`）。
+高水準ツール（`list_characters` / `scene_info`）のゲーム側ロジックは
+`src/snippets.ts` の C# テンプレートに置いてあります。
 ゲームの更新で API 名がずれた場合の対処:
 
 1. `eval_csharp` で正しいメンバー名を探索する

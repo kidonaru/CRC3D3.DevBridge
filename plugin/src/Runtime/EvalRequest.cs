@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
-using COM3D25.DevBridge.Eval;
+using CRC3D3.DevBridge.Eval;
 
-namespace COM3D25.DevBridge.Runtime
+namespace CRC3D3.DevBridge.Runtime
 {
     /// <summary>
     /// メインスレッドジョブ 1 件の受け渡し DTO。HTTP スレッドが enqueue し、メインスレッドが処理して Done を Set。

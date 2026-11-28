@@ -1,4 +1,4 @@
-// plugin を Debug ビルドして COM3D2.5 の BepInEx plugins へ配備する（dev 用）。
+// plugin を Debug ビルドして CRC 3D 3 の BepInEx plugins へ配備する（dev 用）。
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
@@ -17,7 +17,7 @@ runMain(() => {
   buildPlugin(configuration, gameDir);
 
   const outDir = buildOutputDir(configuration);
-  const destDir = resolve(gameDir, 'BepInEx/plugins/COM3D25.DevBridge');
+  const destDir = resolve(gameDir, 'BepInEx/plugins/CRC3D3.DevBridge');
   mkdirSync(destDir, { recursive: true });
   for (const dll of artifactDlls) {
     try {
@@ -26,7 +26,7 @@ runMain(() => {
       // ゲーム起動中は plugin DLL がロードされたままでコピーできない
       throw new Error(
         `${dll} の配備に失敗しました: ${err.message}\n` +
-          'COM3D2.5 が起動中の可能性があります。ゲームを終了してから再実行してください。',
+          'CRC 3D 3 が起動中の可能性があります。ゲームを終了してから再実行してください。',
       );
     }
   }

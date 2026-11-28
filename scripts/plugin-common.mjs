@@ -11,7 +11,7 @@ export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const envFilePath = resolve(repoRoot, '.env');
 
 /** plugin プロジェクトファイルのパス。 */
-export const csprojPath = resolve(repoRoot, 'plugin/COM3D25.DevBridge.csproj');
+export const csprojPath = resolve(repoRoot, 'plugin/CRC3D3.DevBridge.csproj');
 
 /**
  * MCP サーバ（npm パッケージ）のバージョンを持つファイル。
@@ -32,7 +32,7 @@ export const codexPluginJsonPath = resolve(repoRoot, 'agent-plugin/.codex-plugin
 export const serverVersionPath = resolve(repoRoot, 'src/version.ts');
 
 /** ビルド成果物に含める DLL（ゲーム由来 DLL は絶対に入れない）。 */
-export const artifactDlls = ['COM3D25.DevBridge.dll', 'Mono.CSharp.dll'];
+export const artifactDlls = ['CRC3D3.DevBridge.dll', 'Mono.CSharp.dll'];
 
 /** ビルド先のターゲットフレームワーク。 */
 export const targetFramework = 'netstandard2.1';
@@ -57,7 +57,7 @@ function readEnvFile(key) {
 }
 
 /**
- * COM3D2.5 のインストール先を解決する。
+ * CRC 3D 3 のインストール先を解決する。
  * インストール先は開発者ごとに異なるため既定値は持たず、未設定ならエラーにする。
  * 解決順: 既存の GAME_DIR 環境変数 → リポジトリ直下の .env。
  */
@@ -66,7 +66,7 @@ export function resolveGameDir() {
   if (!gameDir) {
     throw new ConfigError(
       'GAME_DIR が未設定です。.env.example を .env にコピーし、' +
-        'COM3D2.5 のインストール先を GAME_DIR に書いてください。\n' +
+        'CRC 3D 3 のインストール先を GAME_DIR に書いてください。\n' +
         `  ${envFilePath}`,
     );
   }

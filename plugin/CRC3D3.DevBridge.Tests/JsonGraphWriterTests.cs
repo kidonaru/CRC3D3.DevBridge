@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using COM3D25.DevBridge.Serialize;
+using CRC3D3.DevBridge.Serialize;
 using Xunit;
 
-namespace COM3D25.DevBridge.Tests
+namespace CRC3D3.DevBridge.Tests
 {
     public class JsonGraphWriterTests
     {

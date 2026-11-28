@@ -1,4 +1,4 @@
-// COM3D25.DevBridge (HTTP) への薄いクライアント。
+// CRC3D3.DevBridge (HTTP) への薄いクライアント。
 // 接続不可はゲーム未起動/プラグイン未ロードとして案内する。
 
 /**
@@ -21,28 +21,11 @@ export type WatchOptions = {
   mode?: "log" | "diff";
 };
 
-/** /ping の応答 JSON のうち、ツール側で判断に使うフィールド。 */
-export type PingInfo = { mainThreadAlive?: boolean; gameDir?: string };
-
-/**
- * /ping を JSON として読む。
- * ブリッジが HTML エラーページ等を返したときに生の SyntaxError を見せないよう、
- * パース失敗はブリッジの応答不正として扱う。
- */
-export async function pingInfo(bridge: Pick<BridgeClient, "pingRaw">): Promise<PingInfo> {
-  const raw = await bridge.pingRaw();
-  try {
-    return JSON.parse(raw) as PingInfo;
-  } catch {
-    throw new Error("ブリッジの /ping 応答が JSON として読めません。ゲームとプラグインの状態を確認してください");
-  }
-}
-
 export class BridgeUnreachableError extends Error {
   constructor(baseUrl: string) {
     super(
       `ブリッジ ${baseUrl} に接続できません。ゲーム未起動かプラグイン未ロードの可能性があります。` +
-        `COM3D2.5 を起動し、BepInEx/LogOutput.log に "COM3D25.DevBridge listening" が出ているか確認してください。` +
+        `CRC 3D 3 を起動し、BepInEx/LogOutput.log に "CRC3D3.DevBridge listening" が出ているか確認してください。` +
         `一度でも接続できていれば、ゲーム未起動でも tail_log でログを読めます（未接続なら GAME_DIR 環境変数でゲームフォルダを指定）。` +
         `ブリッジのポートを変えている場合は、環境変数 BRIDGE_URL を同じポートに合わせてください。`,
     );

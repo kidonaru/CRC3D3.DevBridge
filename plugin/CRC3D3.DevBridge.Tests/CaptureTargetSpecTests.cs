@@ -1,4 +1,4 @@
-using COM3D25.DevBridge.Capture;
+using CRC3D3.DevBridge.Capture;
 using Xunit;
 
 public class CaptureTargetSpecTests

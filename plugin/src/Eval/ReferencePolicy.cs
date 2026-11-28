@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace COM3D25.DevBridge.Eval
+namespace CRC3D3.DevBridge.Eval
 {
     /// <summary>
     /// Evaluator に ReferenceAssembly すべきアセンブリかの判定（CS0433 根治の核、2026-06-06 spike で実証）。

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.IO;
 using Mono.CSharp;
 
-namespace COM3D25.DevBridge.Eval
+namespace CRC3D3.DevBridge.Eval
 {
     /// <summary>
     /// Mono.CSharp.Evaluator のラップ。状態を持つ REPL（using / 変数が後続 eval に継続）。

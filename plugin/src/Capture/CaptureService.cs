@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
-using COM3D25.DevBridge.Eval;
-using COM3D25.DevBridge.Runtime;
+using CRC3D3.DevBridge.Eval;
+using CRC3D3.DevBridge.Runtime;
 using UnityEngine;
 
-namespace COM3D25.DevBridge.Capture
+namespace CRC3D3.DevBridge.Capture
 {
     /// <summary>
     /// /capture の実体。メインスレッド（pump job）で開始し、WaitForEndOfFrame 後に
@@ -122,7 +122,7 @@ namespace COM3D25.DevBridge.Capture
             if (matches > 1)
                 // 同サイズ複数時の選択は非決定的（FindObjectsOfTypeAll の列挙順は無保証。
                 // VR eye RT 等の同サイズ・同名ペアは rt:<name> でも絞れない＝どちらの眼かは運次第）
-                Plugin.Log?.LogWarning($"COM3D25.DevBridge /capture: RT が {matches} 件一致。最初の 1 件を使用（name={found.name}）");
+                Plugin.Log?.LogWarning($"CRC3D3.DevBridge /capture: RT が {matches} 件一致。最初の 1 件を使用（name={found.name}）");
             return found;
         }
 

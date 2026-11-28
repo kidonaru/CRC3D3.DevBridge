@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "com3d25-devbridge": {
+    "crc3d3-devbridge": {
       "command": "node",
       "args": ["dist/index.js"],
       "env": {
-        "BRIDGE_URL": "http://127.0.0.1:24574"
+        "BRIDGE_URL": "http://127.0.0.1:24575"
       }
     }
   }

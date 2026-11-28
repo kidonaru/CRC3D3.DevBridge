@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace COM3D25.DevBridge.Http
+namespace CRC3D3.DevBridge.Http
 {
     /// <summary>HTTP リクエスト先頭（request-line + headers）の最小パーサ（純関数）。</summary>
     public struct ParsedRequest

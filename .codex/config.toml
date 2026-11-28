@@ -1,6 +1,6 @@
-[mcp_servers.com3d25-devbridge]
+[mcp_servers.crc3d3-devbridge]
 command = "node"
 args = ["dist/index.js"]
 
-[mcp_servers.com3d25-devbridge.env]
-BRIDGE_URL = "http://127.0.0.1:24574"
+[mcp_servers.crc3d3-devbridge.env]
+BRIDGE_URL = "http://127.0.0.1:24575"

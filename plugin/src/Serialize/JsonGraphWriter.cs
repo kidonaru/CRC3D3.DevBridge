@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 
-namespace COM3D25.DevBridge.Serialize
+namespace CRC3D3.DevBridge.Serialize
 {
     /// <summary>
     /// 任意 object を JSON 文字列化する純関数。depth / コレクション件数 / 循環参照をガードし、

@@ -1,4 +1,4 @@
-namespace COM3D25.DevBridge.Eval
+namespace CRC3D3.DevBridge.Eval
 {
     /// <summary>
     /// 複数文入力の for-once ラップ（純関数）。「未消費の入力が残りました」になる複数文を

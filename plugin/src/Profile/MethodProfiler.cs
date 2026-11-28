@@ -5,7 +5,7 @@ using System.Diagnostics;
 using System.Reflection;
 using HarmonyLib;
 
-namespace COM3D25.DevBridge.Profile
+namespace CRC3D3.DevBridge.Profile
 {
     /// <summary>
     /// Harmony でメソッドを Prefix/Finalizer パッチし、実行コストを ProfileRegistry へ記録する。
@@ -33,7 +33,7 @@ namespace COM3D25.DevBridge.Profile
         private static ProfileRegistry _registryForPatch;
 
         private readonly ProfileRegistry _registry;
-        private readonly Harmony _harmony = new Harmony("com3d25.devbridge.profiler");
+        private readonly Harmony _harmony = new Harmony("crc3d3.devbridge.profiler");
         // id → パッチ済みメソッド一覧（解除用）
         private readonly Dictionary<int, List<MethodBase>> _patched = new Dictionary<int, List<MethodBase>>();
         // 解除に失敗して物理的にパッチが残っているメソッド。Clear で再試行する

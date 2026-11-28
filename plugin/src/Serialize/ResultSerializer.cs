@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Text;
-using COM3D25.DevBridge.Eval;
+using CRC3D3.DevBridge.Eval;
 using UnityEngine;
 
-namespace COM3D25.DevBridge.Serialize
+namespace CRC3D3.DevBridge.Serialize
 {
     /// <summary>
     /// EvalResult を HTTP 応答 JSON 文字列へ。Unity 型は describeSpecial で辞書化してから

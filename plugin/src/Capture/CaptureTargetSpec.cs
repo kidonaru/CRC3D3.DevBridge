@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace COM3D25.DevBridge.Capture
+namespace CRC3D3.DevBridge.Capture
 {
     internal enum CaptureTargetKind { Screen, RtByName, RtBySize, Camera, ImGuiWindow }
 

@@ -23,7 +23,7 @@ const configuration = 'Release';
  */
 const releaseRootFiles = ['README.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md'];
 /** DLL を置く zip 内の階層。ゲームフォルダ直下へ展開すると BepInEx のプラグインとして読まれる。 */
-const releasePluginDir = 'BepInEx/plugins/COM3D25.DevBridge';
+const releasePluginDir = 'BepInEx/plugins/CRC3D3.DevBridge';
 const dryRun = process.argv.slice(2).includes('--dry-run');
 
 /** working tree が clean か確認する（未追跡ファイルも対象）。 */
@@ -100,7 +100,7 @@ runMain(async () => {
 
   const artifactDir = resolve(repoRoot, 'plugin/bin/release-artifacts');
   mkdirSync(artifactDir, { recursive: true });
-  const zipPath = join(artifactDir, `COM3D25.DevBridge-${tag}.zip`);
+  const zipPath = join(artifactDir, `CRC3D3.DevBridge-${tag}.zip`);
   writeFileSync(zipPath, createZip(entries));
 
   console.log(`zip 作成: ${zipPath}`);

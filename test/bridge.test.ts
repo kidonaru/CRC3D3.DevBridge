@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { BridgeClient, BridgeUnreachableError } from "../src/bridge.js";
 
-const BASE = "http://127.0.0.1:24574";
+const BASE = "http://127.0.0.1:24575";
 
 describe("BridgeClient", () => {
   const fetchMock = vi.fn();

@@ -1,19 +1,19 @@
 {
-  "name": "com3d25-devbridge-mcp",
+  "name": "crc3d3-devbridge-mcp",
   "version": "1.1.0",
   "private": true,
   "license": "MIT",
-  "description": "COM3D2.5 の loopback ブリッジへ中継する MCP サーバー（stdio）",
+  "description": "CRC 3D 3 の loopback ブリッジへ中継する MCP サーバー（stdio）",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kidonaru/COM3D25.DevBridge.git"
+    "url": "git+https://github.com/kidonaru/CRC3D3.DevBridge.git"
   },
   "engines": {
     "node": ">=18"
   },
   "bin": {
-    "com3d25-devbridge-mcp": "dist/index.js"
+    "crc3d3-devbridge-mcp": "dist/index.js"
   },
   "files": [
     "dist"

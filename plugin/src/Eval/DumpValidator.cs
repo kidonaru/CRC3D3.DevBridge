@@ -1,4 +1,4 @@
-namespace COM3D25.DevBridge.Eval
+namespace CRC3D3.DevBridge.Eval
 {
     /// <summary>
     /// /dump?var= の検証（純関数）。単純識別子のみ許可する。

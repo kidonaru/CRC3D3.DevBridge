@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-COM3D25.DevBridge は次のサードパーティ製ソフトウェアを同梱して配布しています。
+CRC3D3.DevBridge は次のサードパーティ製ソフトウェアを同梱して配布しています。
 
 - BepInEx プラグイン（Releases の zip と `plugin/lib/`）: Mono.CSharp.dll（下記）
 - MCP サーバーのバンドル（`agent-plugin/dist/server.mjs`）: npm パッケージ。

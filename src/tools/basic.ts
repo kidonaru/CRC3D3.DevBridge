@@ -22,7 +22,7 @@ export function registerBasicTools(server: McpServer, bridge: BridgeClient, conf
     "eval_csharp",
     {
       description:
-        "稼働中の COM3D2.5 内で C# コードを評価する（メインスレッド実行）。式なら値を返し、複数文・変数宣言も書ける。" +
+        "稼働中の CRC 3D 3 内で C# コードを評価する（メインスレッド実行）。式なら値を返し、複数文・変数宣言も書ける。" +
         "REPL 状態（変数・using）は呼び出しをまたいで保持されるので、探索は小さく刻んで積み上げられる。" +
         "compile error が続くなら評価器の状態破損を疑い reset_evaluator を使う。",
       inputSchema: { code: z.string().describe("評価する C# コード") },
@@ -132,7 +132,7 @@ export function registerBasicTools(server: McpServer, bridge: BridgeClient, conf
       inputSchema: {
         target: z
           .string()
-          .describe('計測対象 "Full.Type.Name:MethodName"（例: "COM3D2.SceneEditor.Plugin.HierarchyWindow:DrawContent"）'),
+          .describe('計測対象 "Full.Type.Name:MethodName"（例: "GameMain:Update"）'),
         frames: z.number().int().min(1).optional().describe("計測するフレーム数（既定 600）"),
       },
     },

@@ -17,7 +17,7 @@ describe("bundle", () => {
 
     const child = spawn(process.execPath, [outfile], {
       cwd: dir, // node_modules を解決できない場所で起動する
-      env: { ...process.env, COM3D25_DEVBRIDGE_DATA_DIR: dir, BRIDGE_URL: "http://127.0.0.1:1" },
+      env: { ...process.env, CRC3D3_DEVBRIDGE_DATA_DIR: dir, BRIDGE_URL: "http://127.0.0.1:1" },
     });
     let stderr = "";
     child.stderr.on("data", (d) => (stderr += d));
@@ -42,7 +42,7 @@ describe("bundle", () => {
     );
     try {
       const msg = JSON.parse(await response);
-      expect(msg.result.serverInfo.name).toBe("com3d25-devbridge");
+      expect(msg.result.serverInfo.name).toBe("crc3d3-devbridge");
       expect(msg.result.serverInfo.version).toBe(pkg.version);
     } finally {
       child.kill();

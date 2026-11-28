@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using COM3D25.DevBridge.Eval;
+using CRC3D3.DevBridge.Eval;
 using Xunit;
 
 // 注意（net9 ⇄ 実機 Mono の前提差）: 本テストは net9 ランタイム上で走る

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "com3d25-devbridge": {
+    "crc3d3-devbridge": {
       "command": "node",
       "args": ["./dist/server.mjs"],
       "cwd": ".",

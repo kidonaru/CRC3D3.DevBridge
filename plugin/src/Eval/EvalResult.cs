@@ -1,4 +1,4 @@
-namespace COM3D25.DevBridge.Eval
+namespace CRC3D3.DevBridge.Eval
 {
     /// <summary>eval 1 件の結果。HTTP 応答 JSON（または Binary 非 null ならバイナリ直返し）の素になる。</summary>
     public sealed class EvalResult

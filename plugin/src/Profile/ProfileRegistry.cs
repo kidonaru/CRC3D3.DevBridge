@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace COM3D25.DevBridge.Profile
+namespace CRC3D3.DevBridge.Profile
 {
     /// <summary>Event.current.type 別の累計（呼び出し数と所要 ms）。</summary>
     public sealed class EventTypeStat

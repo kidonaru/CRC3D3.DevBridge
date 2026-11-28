@@ -6,11 +6,11 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
-using COM3D25.DevBridge.Eval;
-using COM3D25.DevBridge.Runtime;
-using COM3D25.DevBridge.Serialize;
+using CRC3D3.DevBridge.Eval;
+using CRC3D3.DevBridge.Runtime;
+using CRC3D3.DevBridge.Serialize;
 
-namespace COM3D25.DevBridge.Http
+namespace CRC3D3.DevBridge.Http
 {
     /// <summary>
     /// loopback 限定の最小 HTTP サーバ。接続を 1 本ずつ捌き、/ping・/eval を処理する。
@@ -49,7 +49,7 @@ namespace COM3D25.DevBridge.Http
                 throw;
             }
             _running = true;
-            _thread = new Thread(AcceptLoop) { IsBackground = true, Name = "COM3D25.DevBridge" };
+            _thread = new Thread(AcceptLoop) { IsBackground = true, Name = "CRC3D3.DevBridge" };
             _thread.Start();
         }
 
@@ -71,7 +71,7 @@ namespace COM3D25.DevBridge.Http
                 }
                 catch (Exception ex)
                 {
-                    if (_running) Plugin.Log?.LogWarning("COM3D25.DevBridge accept 例外: " + ex.Message);
+                    if (_running) Plugin.Log?.LogWarning("CRC3D3.DevBridge accept 例外: " + ex.Message);
                 }
                 finally { try { client?.Close(); } catch { } }
             }

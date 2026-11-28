@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace COM3D25.DevBridge.Watch
+namespace CRC3D3.DevBridge.Watch
 {
     /// <summary>watch 1 件の状態。registry 経由でのみ触る（メインスレッド専有）。</summary>
     public sealed class WatchEntry

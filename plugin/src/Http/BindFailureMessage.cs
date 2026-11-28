@@ -1,6 +1,6 @@
 using System.Net.Sockets;
 
-namespace COM3D25.DevBridge.Http
+namespace CRC3D3.DevBridge.Http
 {
     /// <summary>待受ポートを確保できなかったときにログへ出す案内文を作る。</summary>
     public static class BindFailureMessage
@@ -22,7 +22,7 @@ namespace COM3D25.DevBridge.Http
                     cause = $"ポート {port} で待ち受けできませんでした（{error}）。";
                     break;
             }
-            return "COM3D25.DevBridge を起動できません。" + cause +
+            return "CRC3D3.DevBridge を起動できません。" + cause +
                    $"\n{configPath} の [Server] Port を別の値に変え、ゲームを再起動してください。" +
                    "\nMCP サーバー側は環境変数 BRIDGE_URL を http://127.0.0.1:<新しいポート> に合わせてください。";
         }

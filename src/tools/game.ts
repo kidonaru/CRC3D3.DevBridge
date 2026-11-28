@@ -1,4 +1,4 @@
-// COM3D2.5 固有の高水準ツール。ロジックは eval テンプレート（snippets.ts）に置き、
+// CRC 3D 3 固有の高水準ツール。ロジックは eval テンプレート（snippets.ts）に置き、
 // ゲーム再起動なしで改修できるようにする。
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -7,7 +7,7 @@ import { join } from "node:path";
 import type { BridgeClient, EvalResponse } from "../bridge.js";
 import type { GameDirResolver } from "../game-dir.js";
 import { errorResult, textResult, wrap, type ToolResult } from "./types.js";
-import { LIST_MAIDS_CS, SCENE_INFO_CS } from "../snippets.js";
+import { LIST_CHARACTERS_CS, NOT_READY_LINE, SCENE_INFO_CS } from "../snippets.js";
 
 /** eval 結果の共通ガード: 失敗はエラーメッセージをそのままツール結果に載せる。 */
 function evalValueOrError(res: EvalResponse): { value: string } | { error: ToolResult } {
@@ -58,23 +58,25 @@ export function registerGameTools(server: McpServer, bridge: BridgeClient, gameD
   );
 
   server.registerTool(
-    "list_maids",
+    "list_characters",
     {
       description:
-        "ストック中のメイド一覧を JSON で返す（index・名前・visible・busy）。" +
-        "index は他のメイド操作で対象を指すのに使う。ここに無い情報が要るときは eval_csharp で掘る。",
+        "読み込まれているキャラクター（メイドと男性）の一覧を JSON で返す（index・kind・名前・visible・busy）。" +
+        "index は GameMain.CharacterManager.allCharaList の添字で、eval_csharp で対象を指すのに使う。" +
+        "タイトル画面などでマネージャーが未生成なら ready: false。ここに無い情報が要るときは eval_csharp で掘る。",
     },
     wrap(async () => {
-      const g = evalValueOrError(await bridge.evalCs(LIST_MAIDS_CS));
+      const g = evalValueOrError(await bridge.evalCs(LIST_CHARACTERS_CS));
       if ("error" in g) return g.error;
-      const maids = g.value
-        .split("\n")
-        .filter((l) => l.trim().length > 0)
-        .map((l) => {
-          const [index, name, vis, busy] = l.split("|");
-          return { index: Number(index), name, visible: vis === "visible", busy: busy === "busy" };
-        });
-      return textResult(JSON.stringify({ maids }, null, 2));
+      const lines = g.value.split("\n").filter((l) => l.trim().length > 0);
+      if (lines.length === 1 && lines[0].trim() === NOT_READY_LINE) {
+        return textResult(JSON.stringify({ ready: false, characters: [] }, null, 2));
+      }
+      const characters = lines.map((l) => {
+        const [index, kind, vis, busy, ...nameParts] = l.split("|");
+        return { index: Number(index), kind, name: nameParts.join("|"), visible: vis === "visible", busy: busy === "busy" };
+      });
+      return textResult(JSON.stringify({ ready: true, characters }, null, 2));
     }),
   );
 
