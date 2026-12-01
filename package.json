@@ -26,7 +26,9 @@
     "bundle": "node scripts/bundle.mjs",
     "plugin:build": "node scripts/plugin-build.mjs",
     "plugin:bump": "node scripts/plugin-bump.mjs",
-    "plugin:release": "node scripts/plugin-release.mjs"
+    "plugin:release": "node scripts/plugin-release.mjs",
+    "verify:tla": "node scripts/verify-tla.mjs",
+    "verify:tla:mutants": "node scripts/verify-tla.mjs --mutants"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",

@@ -1,8 +1,11 @@
 bin/
 obj/
-.claude/
+.claude/*
+!.claude/skills/
 node_modules/
 /dist/
 screenshots/
 .game-dir
 .env
+verification/.tools/
+verification/**/states/
